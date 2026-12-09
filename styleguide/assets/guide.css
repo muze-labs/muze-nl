@@ -1,25 +1,25 @@
 /* Documentation chrome. Live examples use the main-branch Muze stylesheet. */
-.guide-skip { position: absolute; inset-block-start: -8rem; }
-.guide-skip:focus { position: fixed; inset-block-start: 0; z-index: 101; background: var(--paper); padding: var(--ds-space-d2); }
-.guide-intro { padding-block: var(--ds-space-x2); }
-.guide-intro h1 { line-height: 1.05; }
-.guide-section { padding-block: var(--ds-space-x2); border-bottom: 1px solid var(--line); }
-.guide-section > h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 500; margin: 0; line-height: calc(2 * var(--ds-line-height)); }
-.guide-section > p, .guide-guidance { max-width: 70ch; }
-.guide-section > p, .guide-guidance p { margin-block: 0 var(--ds-space-d2); }
-.guide-specimen { padding: var(--ds-space); border: 1px solid var(--line); margin-top: var(--ds-space); }
-.guide-markup { margin-top: var(--ds-space-d2); }
-.guide-markup summary { cursor: pointer; color: var(--accent); font: .88rem/var(--ds-line-height) var(--sans); }
-.guide-section pre { overflow-x: auto; max-width: 100%; padding: var(--ds-space-d2); background: var(--soft); color: var(--ink); font-size: .88rem; line-height: 1.55; }
-.guide-section pre code { color: inherit; background: transparent; }
-.guide-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ds-space); padding-block: var(--ds-space); color: var(--muted); font: .82rem/var(--ds-line-height) var(--sans); }
+.muze-guide-skip { position: absolute; inset-block-start: -8rem; }
+.muze-guide-skip:focus { position: fixed; inset-block-start: 0; z-index: 101; background: var(--muze-paper); padding: var(--ds-space-d2); }
+.muze-guide-intro { padding-block: var(--ds-space-x2); }
+.muze-guide-intro h1 { line-height: 1.05; }
+.muze-guide-section { padding-block: var(--ds-space-x2); border-bottom: 1px solid var(--muze-line); }
+.muze-guide-section > h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 500; margin: 0; line-height: calc(2 * var(--ds-line-height)); }
+.muze-guide-section > p, .muze-guide-guidance { max-width: 70ch; }
+.muze-guide-section > p, .muze-guide-guidance p { margin-block: 0 var(--ds-space-d2); }
+.muze-guide-specimen { padding: var(--ds-space); border: 1px solid var(--muze-line); margin-top: var(--ds-space); }
+.muze-guide-markup { margin-top: var(--ds-space-d2); }
+.muze-guide-markup summary { cursor: pointer; color: var(--muze-accent); font: .88rem/var(--ds-line-height) var(--muze-sans); }
+.muze-guide-section pre { overflow-x: auto; max-width: 100%; padding: var(--ds-space-d2); background: var(--muze-soft); color: var(--muze-ink); font-size: .88rem; line-height: 1.55; }
+.muze-guide-section pre code { color: inherit; background: transparent; }
+.muze-guide-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ds-space); padding-block: var(--ds-space); color: var(--muze-muted); font: .82rem/var(--ds-line-height) var(--muze-sans); }
 @media (max-width: 760px) {
-  .guide-section { padding-block: var(--ds-space); }
-  .guide-specimen { padding: var(--ds-space-d2); }
+  .muze-guide-section { padding-block: var(--ds-space); }
+  .muze-guide-specimen { padding: var(--ds-space-d2); }
 }
-.guide-guidance table { width: 100%; margin-block: var(--ds-space); border-collapse: collapse; }
-.guide-guidance :is(th, td) { text-align: left; padding: var(--ds-space-d4); border-bottom: 1px solid var(--line); }
+.muze-guide-guidance table { width: 100%; margin-block: var(--ds-space); border-collapse: collapse; }
+.muze-guide-guidance :is(th, td) { text-align: left; padding: var(--ds-space-d4); border-bottom: 1px solid var(--muze-line); }
 
-.guide-logo-sizes { display: flex; flex-wrap: wrap; gap: var(--ds-space-x2); }
-.guide-logo-sizes figure { display: grid; align-content: space-between; margin: 0; }
-.guide-logo-sizes figcaption { margin-top: var(--ds-space); font: .8rem/1.5 var(--sans); color: var(--muted); }
+.muze-guide-logo-sizes { display: flex; flex-wrap: wrap; gap: var(--ds-space-x2); }
+.muze-guide-logo-sizes figure { display: grid; align-content: space-between; margin: 0; }
+.muze-guide-logo-sizes figcaption { margin-top: var(--ds-space); font: .8rem/1.5 var(--muze-sans); color: var(--muze-muted); }

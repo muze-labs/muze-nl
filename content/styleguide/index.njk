@@ -5,7 +5,7 @@ layout: guide/document.njk
 {% set patterns = collections.guidePattern | ordered %}
 {% set groups = ["Foundations", "Page furniture", "Editorial patterns", "Composition"] %}
 <main class="muze-shell" id="guide-content">
-  <header class="muze-page-intro guide-intro">
+  <header class="muze-page-intro muze-guide-intro">
     <div><p class="muze-eyebrow">Design at Muze</p><h1>Web style guide<span class="muze-brand-dot">.</span></h1></div>
     <div class="muze-page-intro-copy">
       <p>The type, spacing and editorial patterns of the original muze.nl prototype. Try each specimen, inspect its HTML, or see several patterns on one page.</p>
@@ -21,10 +21,10 @@ layout: guide/document.njk
         {% endif %}{% endfor %}
       </ul>{% endfor %}
     </nav>
-    <div class="guide-catalogue">
-      <section id="using" class="guide-section">
+    <div class="muze-guide-catalogue">
+      <section id="using" class="muze-guide-section">
         <h2>Using the guide</h2>
-        <p>Load The DS first, followed by the Muze stylesheet, theme and wordmark styles. Use The DS classes and spacing tokens directly. Muze’s <code>muze-*</code> classes add editorial layouts, typography and colour.</p>
+        <p>Load The DS first, followed by the Muze stylesheet, theme and wordmark styles. Use The DS classes and spacing tokens directly. Muze classes start with <code>muze-</code> and Muze custom properties start with <code>--muze-</code>, such as <code>--muze-accent</code>. Classes and tokens supplied by The DS use <code>ds-</code> and <code>--ds-</code>.</p>
         <pre><code>&lt;link rel="stylesheet" href="assets/the-ds.css"&gt;
 &lt;link rel="stylesheet" href="assets/muze.css"&gt;
 &lt;link rel="stylesheet" href="assets/theme.css"&gt;
@@ -34,10 +34,10 @@ layout: guide/document.njk
       {% for group in groups %}{% for pattern in patterns %}{% if pattern.data.group == group %}
         {% set part = "guide/parts/" + pattern.fileSlug + ".njk" %}
         {% set markup %}{% include part %}{% endset %}
-        <section id="{{ pattern.fileSlug }}" class="guide-section">
+        <section id="{{ pattern.fileSlug }}" class="muze-guide-section">
           <p class="muze-eyebrow">{{ group }}</p>
           <h2>{{ pattern.data.title }}</h2>
-          <div class="guide-guidance">{{ pattern.templateContent | safe }}</div>
+          <div class="muze-guide-guidance">{{ pattern.templateContent | safe }}</div>
           {% if pattern.data.demo == "masthead" %}
             <a href="#top">Go to the live masthead ↑</a>
           {% elif pattern.data.demo == "contents" %}
@@ -45,9 +45,9 @@ layout: guide/document.njk
           {% elif pattern.data.demo == "example" %}
             <a href="example.html#feature-title">Open the full-width hero →</a>
           {% else %}
-            <div class="guide-specimen">{{ markup | safe }}</div>
+            <div class="muze-guide-specimen">{{ markup | safe }}</div>
           {% endif %}
-          <details class="guide-markup"><summary>View HTML</summary><pre><code>{{ markup | trim | escape }}</code></pre></details>
+          <details class="muze-guide-markup"><summary>View HTML</summary><pre><code>{{ markup | trim | escape }}</code></pre></details>
         </section>
       {% endif %}{% endfor %}{% endfor %}
     </div>

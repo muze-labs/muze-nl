@@ -1,14 +1,14 @@
 .muze-brand-name {
   display: block;
   width: max-content;
-  color: var(--ink);
-  font: 700 2rem/1 var(--serif);
+  color: var(--muze-ink);
+  font: 700 2rem/1 var(--muze-serif);
   letter-spacing: -.05em;
   white-space: nowrap;
   transition: font-size .18s ease;
 }
 
-.muze-brand-dot { color: var(--accent); }
+.muze-brand-dot { color: var(--muze-accent); }
 
 /* At this size the ascender of the l reaches the x-height of muze. */
 .muze-brand-suffix {
@@ -18,8 +18,8 @@
 
 .muze-brand-line {
   display: block;
-  color: var(--muted);
-  font: .76rem/var(--ds-line-height) var(--sans);
+  color: var(--muze-muted);
+  font: .76rem/var(--ds-line-height) var(--muze-sans);
   margin-top: var(--ds-space-d4);
   max-height: var(--ds-line-height);
   overflow: hidden;
