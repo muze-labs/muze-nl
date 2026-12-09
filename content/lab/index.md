@@ -12,4 +12,4 @@ references:
     url: "/lab/spiral-lifecycle.html"
 ---
 
-[Explore the experiment →](/lab/spiral-lifecycle.html)
+[Explore the experiment <span class="muze-link-arrow" aria-hidden="true">→</span>](/lab/spiral-lifecycle.html)

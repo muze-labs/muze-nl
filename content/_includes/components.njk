@@ -3,7 +3,7 @@
   <h2>{{ title | escape }}</h2>
   <span class="muze-section-rule" aria-hidden="true"></span>
   {% if summary %}<p>{{ summary | escape }}</p>{% endif %}
-  {% if href %}<a href="{{ href | escape }}">{{ action | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+  {% if href %}<a href="{{ href | escape }}">{{ action | escape }} <span class="muze-link-arrow" aria-hidden="true">→</span></a>{% endif %}
 </header>
 {% endmacro %}
 
@@ -31,7 +31,7 @@
 {% if links and links.length %}
 <div class="muze-context-links">
   {%- for link in links %}
-    {%- if link.url %}<a href="{{ link.url | escape }}"><span>{{ link.kind | escape }}</span> {{ link.title | escape }} <b aria-hidden="true">→</b></a>
+    {%- if link.url %}<a href="{{ link.url | escape }}"><span>{{ link.kind | escape }}</span> {{ link.title | escape }} <span class="muze-link-arrow" aria-hidden="true">→</span></a>
     {%- else %}<span>{{ link.kind | escape }} · {{ link.title | escape }} (link pending)</span>{% endif %}
   {%- endfor %}
 </div>
@@ -43,8 +43,8 @@
   <div class="muze-hero-copy">
     <p class="muze-eyebrow">{% if projectUrl %}Featured project{% else %}<a href="/muze.nl/work.html">Work</a>{% endif %} · {{ name | escape }}</p>
     <h1 id="feature-title">{{ headline | escape }}</h1>
-    {% if projectUrl %}<a class="muze-text-link" href="{{ projectUrl }}">Explore {{ name | escape }} →</a>
-    {% else %}<a class="muze-text-link" href="#contribution">Muze’s contribution →</a>{% endif %}
+    {% if projectUrl %}<a class="muze-text-link" href="{{ projectUrl }}">Explore {{ name | escape }} <span class="muze-link-arrow" aria-hidden="true">→</span></a>
+    {% else %}<a class="muze-text-link" href="#contribution">Muze’s contribution <span class="muze-link-arrow" aria-hidden="true">→</span></a>{% endif %}
   </div>
   {% if image %}
   <figure class="muze-hero-image">

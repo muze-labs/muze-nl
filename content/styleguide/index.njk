@@ -9,7 +9,7 @@ layout: guide/document.njk
     <div><p class="muze-eyebrow">Design at Muze</p><h1>Web style guide<span class="muze-brand-dot">.</span></h1></div>
     <div class="muze-page-intro-copy">
       <p>The type, spacing and editorial patterns of the original muze.nl prototype. Try each specimen, inspect its HTML, or see several patterns on one page.</p>
-      <a class="muze-text-link" href="example.html">Open the example page →</a>
+      <a class="muze-text-link" href="example.html">Open the example page <span class="muze-link-arrow" aria-hidden="true">→</span></a>
     </div>
   </header>
   <div class="muze-contents-layout">
@@ -39,11 +39,11 @@ layout: guide/document.njk
           <h2>{{ pattern.data.title }}</h2>
           <div class="muze-guide-guidance">{{ pattern.templateContent | safe }}</div>
           {% if pattern.data.demo == "masthead" %}
-            <a href="#top">Go to the live masthead ↑</a>
+            <a href="#top">Go to the live masthead <span class="muze-link-arrow" aria-hidden="true">↑</span></a>
           {% elif pattern.data.demo == "contents" %}
-            <a href="#guide-contents">Try the guide’s contents navigation ↑</a>
+            <a href="#guide-contents">Try the guide’s contents navigation <span class="muze-link-arrow" aria-hidden="true">↑</span></a>
           {% elif pattern.data.demo == "example" %}
-            <a href="example.html#feature-title">Open the full-width hero →</a>
+            <a href="example.html#feature-title">Open the full-width hero <span class="muze-link-arrow" aria-hidden="true">→</span></a>
           {% else %}
             <div class="muze-guide-specimen">{{ markup | safe }}</div>
           {% endif %}

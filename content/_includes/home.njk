@@ -15,7 +15,7 @@ layout: base.njk
     {{ content | safe }}
     <aside class="muze-page-card muze-evidence-box">
       <p class="muze-eyebrow">Muze sponsors</p>
-      <h3><a href="{{ eventLink }}">{{ event }} ↗</a></h3>
+      <h3><a href="{{ eventLink }}">{{ event }} <span class="muze-link-arrow" aria-hidden="true">↗</span></a></h3>
       <p>{{ eventDate }} · {{ eventPlace }}</p>
       {{ contextLinks([{kind: "event", title: event, url: eventLink}]) }}
     </aside>
