@@ -4,7 +4,15 @@ summary: Our open-source web application platform and CMS. Ariadne has been part
   work.
 tags: project
 order: 71
+references:
+  - kind: "project"
+    title: "Ariadne CMS"
+    url: "https://www.ariadne-cms.org/"
+  - kind: "docs"
+    title: "Ariadne documentation"
+    url: "https://www.ariadne-cms.org/en/docs/"
+technology:
+  - kind: library
+    title: Ariadne Component Library
+    url: https://github.com/Ariadne-CMS/arc
 ---
-
-- [project Ariadne CMS](https://www.ariadne-cms.org/)
-- [docs Documentation](https://www.ariadne-cms.org/en/docs/)

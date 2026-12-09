@@ -2,7 +2,7 @@
 title: Elsewhere
 layout: base.njk
 ---
-{% from "components.njk" import pageIntro %}
+{% from "components.njk" import pageIntro, contextLinks %}
 <div class="muze-content-page">
 {{ pageIntro(title, "Things other people are building, writing and thinking about that caught our attention.") }}
 {% set items = collections.elsewhereEntry | ordered %}
@@ -21,6 +21,7 @@ layout: base.njk
     <p class="muze-elsewhere-meta">{{ item.data.author }} · {{ item.data.kind }} · {{ item.data.month }}</p>
     <h2><a href="{{ item.data.external }}">{{ item.data.title }}</a></h2>
     {{ item.templateContent | safe }}
+    {{ contextLinks(item.data | overviewLinks) }}
   </article>
   {% endfor %}
 </div>

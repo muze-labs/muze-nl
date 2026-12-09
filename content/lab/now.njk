@@ -2,7 +2,7 @@
 title: Now
 layout: base.njk
 ---
-{% from "components.njk" import pageIntro %}
+{% from "components.njk" import pageIntro, contextLinks %}
 <div class="muze-content-page">
 {{ pageIntro(title, "Weekly notes from the workshop, reviewed by someone at Muze before publication.") }}
 {% set noteLevel = 2 %}
@@ -15,6 +15,7 @@ layout: base.njk
         <time class="muze-profile-meta" datetime="{{ note.date | isoDay }}">{{ note.date | isoDay }}</time>
         <h3>{{ note.data.title }}</h3>
         {{ note.templateContent | safe }}
+        {{ contextLinks(note.data.references) }}
       </article>
     {% endif %}{% endfor %}
   </div>

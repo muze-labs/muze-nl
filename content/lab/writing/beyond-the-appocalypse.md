@@ -3,6 +3,7 @@ title: Beyond the Appocalypse
 tags: essay
 order: 1
 author: Auke van Slooten
+sourceName: Chrysalis
 external: https://chrysalisbyauke.substack.com/p/beyond-the-appocalypse
 ---
 

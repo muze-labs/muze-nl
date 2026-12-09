@@ -26,3 +26,36 @@
   </div>
 </article>
 {% endmacro %}
+
+{% macro contextLinks(links) %}
+{% if links and links.length %}
+<div class="muze-context-links">
+  {%- for link in links %}
+    {%- if link.url %}<a href="{{ link.url | escape }}"><span>{{ link.kind | escape }}</span> {{ link.title | escape }} <b aria-hidden="true">→</b></a>
+    {%- else %}<span>{{ link.kind | escape }} · {{ link.title | escape }} (link pending)</span>{% endif %}
+  {%- endfor %}
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro projectHero(name, headline, introduction, image, featureRefs, projectUrl) %}
+<section class="muze-hero{% if not image %} muze-hero-text{% endif %}" aria-labelledby="feature-title">
+  <div class="muze-hero-copy">
+    <p class="muze-eyebrow">{% if projectUrl %}Featured project{% else %}<a href="/muze.nl/work.html">Work</a>{% endif %} · {{ name | escape }}</p>
+    <h1 id="feature-title">{{ headline | escape }}</h1>
+    {% if projectUrl %}<a class="muze-text-link" href="{{ projectUrl }}">Explore {{ name | escape }} →</a>
+    {% else %}<a class="muze-text-link" href="#contribution">Muze’s contribution →</a>{% endif %}
+  </div>
+  {% if image %}
+  <figure class="muze-hero-image">
+    <img width="1024" height="680" fetchpriority="high" src="/muze.nl/assets/images/{{ image.file | escape }}" alt="{{ image.alt | escape }}">
+    <figcaption>{{ image.caption | escape }} <a href="{{ image.source | escape }}">{{ image.credit | escape }}</a> · <a href="{{ image.license | escape }}">CC BY 2.0</a></figcaption>
+  </figure>
+  {% endif %}
+  <div class="muze-hero-note">
+    <div class="muze-short-rule" aria-hidden="true"></div>
+    <p>{{ introduction | escape }}</p>
+    {{ contextLinks(featureRefs) }}
+  </div>
+</section>
+{% endmacro %}

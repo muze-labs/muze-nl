@@ -1,3 +1,4 @@
+{% from "components.njk" import contextLinks %}
 {% set level = 2 if archive else 3 %}
 <div class="{% if archive %}muze-page-grid muze-three{% else %}muze-writing-list{% endif %}">
   {% for entry in entries %}
@@ -6,6 +7,8 @@
         <h{{ level }}><a href="{{ entry.data.external or entry.url }}">{{ entry.data.title | escape }}</a></h{{ level }}>
         {% if entry.data.external %}{{ entry.templateContent | safe }}{% elif entry.data.summary %}<p>{{ entry.data.summary | escape }}</p>{% endif %}
         {% if entry.data.author %}<p class="muze-byline">{{ entry.data.author | escape }}</p>{% endif %}
+        {{ contextLinks(entry.data | overviewLinks) }}
+        {{ contextLinks(entry.data.technology) }}
       </article>
     {% endif %}
   {% endfor %}

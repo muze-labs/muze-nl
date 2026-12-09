@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 ---
-{% from "components.njk" import sectionHeading %}
+{% from "components.njk" import sectionHeading, contextLinks %}
 <section class="muze-hero muze-hero-text" aria-labelledby="lab-headline">
   <div class="muze-hero-copy">
     <p class="muze-eyebrow">Muze Lab</p>
@@ -11,6 +11,7 @@ layout: base.njk
     <p class="muze-hero-note-title">{{ summary }}</p>
     <div class="muze-short-rule" aria-hidden="true"></div>
     {{ content | safe }}
+    {{ contextLinks(references) }}
   </div>
 </section>
 <div class="muze-section muze-lower-grid">

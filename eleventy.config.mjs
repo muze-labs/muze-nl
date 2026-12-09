@@ -20,6 +20,17 @@ export default function (config) {
     (a.data.order ?? 100) - (b.data.order ?? 100) || a.data.title.localeCompare(b.data.title)
   ));
   config.addFilter("values", (items, key) => [...new Set(items.flatMap(item => item.data[key]))].sort());
+  config.addFilter("overviewLinks", data => {
+    const links = [...(data.references || [])];
+    if (data.sourceName && data.external) {
+      links.push({ kind: "source", title: data.sourceName, url: data.external });
+    }
+    for (const topic of data.topics || []) {
+      const title = topic.replaceAll("-", " ").replace(/\bai\b/g, "AI").replace(/^./, c => c.toUpperCase());
+      links.push({ kind: "topic", title, url: "/lab/elsewhere.html?topic=" + encodeURIComponent(topic) });
+    }
+    return links;
+  });
   config.addCollection("weekly", api => api.getFilteredByTag("note")
     .filter(item => item.data.approved === true)
     .sort((a, b) => b.date - a.date));

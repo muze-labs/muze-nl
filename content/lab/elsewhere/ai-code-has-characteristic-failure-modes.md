@@ -8,6 +8,7 @@ month: 2026-09
 topics:
 - ai-development
 - reliability
+sourceName: CodeRabbit
 external: https://www.coderabbit.ai/blog/state-of-ai-vs-human-code-generation-report
 ---
 

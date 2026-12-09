@@ -7,6 +7,7 @@ kind: article
 month: 2026-09
 topics:
 - ai-development
+sourceName: The Pragmatic Engineer
 external: https://newsletter.pragmaticengineer.com/p/stop-being-skeptical-about-ai-for
 ---
 

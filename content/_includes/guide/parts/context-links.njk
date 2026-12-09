@@ -1,4 +1,7 @@
-<div class="muze-context-links">
-  <a href="https://pdsinterop.org/php-solid-server/"><span>server</span> PHP Solid Server <b aria-hidden="true">→</b></a>
-  <a href="https://github.com/slonl/curriculum-store"><span>source</span> Curriculum store <b aria-hidden="true">→</b></a>
-</div>
+{% from "components.njk" import contextLinks %}
+{{ contextLinks([
+  {kind: "topic", title: "Reliability", url: "/lab/elsewhere.html?topic=reliability"},
+  {kind: "related", title: "SimplyView", url: "https://github.com/SimplyEdit/SimplyView"},
+  {kind: "source", title: "Curriculum store", url: "https://github.com/slonl/curriculum-store"},
+  {kind: "live", title: "SLO Open Data", url: "https://opendata.slo.nl/"}
+]) }}

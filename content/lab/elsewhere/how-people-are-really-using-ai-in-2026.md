@@ -7,6 +7,7 @@ kind: article
 month: 2026-09
 topics:
 - ai-development
+sourceName: archived article
 external: https://archive.ph/49LRh
 ---
 

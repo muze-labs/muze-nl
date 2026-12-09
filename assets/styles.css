@@ -51,3 +51,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   .muze-hero-note { padding-top: 0; }
   .muze-profile-layout figure { max-width: 18rem; }
 }
+
+/* Long organisation names may span lines in narrow cards and columns. */
+.muze-context-links a { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }

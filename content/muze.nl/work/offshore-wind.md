@@ -3,6 +3,12 @@ title: Modelling an offshore wind farm
 summary: A web app for isrenewables to forecast the cost effectiveness of a proposed offshore wind farm.
 tags: project
 order: 25
+references:
+  - kind: "client"
+    title: "isrenewables"
+  - kind: "related"
+    title: "Save-W"
+    url: "/muze.nl/work/save-w.html"
 ---
 
 A turbine failure offshore means arranging a crew, hiring equipment and getting both to the site. Weather and travel time affect what a repair will cost and when the turbine can return to service.

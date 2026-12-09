@@ -18,11 +18,14 @@
 <a class="muze-skip" href="#main">Skip to content</a>
 {% include "masthead.njk" %}
 <main id="main" class="muze-shell">{{ content | safe }}</main>
-<footer class="muze-shell muze-about">
-  <p><a href="/muze.nl/about.html">Muze B.V. · Enschede</a></p>
-  <nav aria-label="Contact">
-  <a href="mailto:info@muze.nl">info@muze.nl</a>
-  <a href="https://github.com/muze-nl">GitHub ↗</a>
+<footer id="about" class="muze-shell muze-about" aria-labelledby="about-title">
+  <h2 id="about-title" class="muze-visually-hidden">About Muze</h2>
+  <p>Muze B.V. · Eeftinksweg 15 · 7541 WE Enschede · The Netherlands · <a href="tel:+31534308177">+31 (0)53 4308177</a> · <a href="mailto:info@muze.nl">info@muze.nl</a> · KvK 08136056</p>
+  <nav aria-label="About and contact">
+    <a href="/muze.nl/about.html">About</a>
+    <a href="https://github.com/muze-nl">GitHub</a>
+    <a href="https://www.linkedin.com/company/muze/">LinkedIn</a>
+    <a href="mailto:info@muze.nl">Contact</a>
   </nav>
 </footer>
 </body></html>

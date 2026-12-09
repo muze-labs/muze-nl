@@ -10,6 +10,8 @@
   --muze-soft: #ece6d8;
   --muze-accent: #940f20;
   --muze-accent-dark: #ff9099;
+  --muze-rule: var(--muze-accent);
+  --muze-rule-dark: #ff4252;
 }
 
 @media not all and (prefers-color-scheme: light) {
@@ -23,6 +25,7 @@
     --muze-line: #3a3a38;
     --muze-soft: #222220;
     --muze-accent: var(--muze-accent-dark);
+    --muze-rule: var(--muze-rule-dark);
   }
 }
 
@@ -36,6 +39,7 @@
   --muze-line: #3a3a38;
   --muze-soft: #222220;
   --muze-accent: var(--muze-accent-dark);
+  --muze-rule: var(--muze-rule-dark);
 }
 
 :root[data-theme='light'] :is(.muze-eyebrow, .muze-label, .muze-contents h2) {

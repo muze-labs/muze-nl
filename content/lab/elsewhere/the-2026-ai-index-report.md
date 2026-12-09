@@ -7,6 +7,7 @@ kind: report
 month: 2026-09
 topics:
 - ai-development
+sourceName: Stanford HAI
 external: https://hai.stanford.edu/ai-index/2026-ai-index-report
 ---
 

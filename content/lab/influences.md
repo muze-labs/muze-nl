@@ -3,6 +3,10 @@ tags: labResource
 order: 30
 title: Influences
 summary: Talks and ideas that influenced how we build software. Moved here from our older labs page on GitHub.
+references:
+  - kind: "archive"
+    title: "Muze labs on GitHub"
+    url: "https://github.com/muze-labs"
 ---
 
 ## Talks and inspiration

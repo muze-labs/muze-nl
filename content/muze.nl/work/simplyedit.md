@@ -4,7 +4,11 @@ summary: An inline web editor designed to work with existing websites and system
   environment.
 tags: project
 order: 70
+references:
+  - kind: "project"
+    title: "SimplyEdit"
+    url: "https://simplyedit.io/"
+  - kind: "docs"
+    title: "SimplyEdit documentation"
+    url: "https://simplyedit.github.io/docs/"
 ---
-
-- [project SimplyEdit](https://simplyedit.io/)
-- [docs Documentation](https://simplyedit.github.io/docs/)

@@ -7,6 +7,7 @@ kind: article
 month: 2026-09
 topics:
 - human-agency
+sourceName: ariadne.space
 external: https://ariadne.space/2026/09/01/humanity-has-built-the-records.html
 ---
 

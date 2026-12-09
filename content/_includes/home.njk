@@ -1,25 +1,9 @@
 ---
 layout: base.njk
 ---
-{% from "components.njk" import sectionHeading %}
+{% from "components.njk" import sectionHeading, projectHero, contextLinks %}
 {% for project in collections.project %}{% if project.fileSlug == feature %}
-<section class="muze-hero{% if not project.data.photo %} muze-hero-text{% endif %}" aria-labelledby="feature-title">
-  <div class="muze-hero-copy">
-    <p class="muze-eyebrow">Featured project · {{ project.data.title }}</p>
-    <h1 id="feature-title">{{ project.data.headline or project.data.title }}</h1>
-    <a class="muze-text-link" href="{{ project.url }}">Explore {{ project.data.title }} →</a>
-  </div>
-  {% if project.data.photo %}
-  <figure class="muze-hero-image">
-    <img width="1024" height="680" fetchpriority="high" src="/muze.nl/assets/images/{{ project.data.photo }}" alt="{{ project.data.photoAlt }}">
-    <figcaption>{{ project.data.caption }} <a href="{{ project.data.source }}">{{ project.data.credit }}</a> · <a href="{{ project.data.license }}">CC BY 2.0</a></figcaption>
-  </figure>
-  {% endif %}
-  <div class="muze-hero-note">
-    <div class="muze-short-rule" aria-hidden="true"></div>
-    <p>{{ project.data.introduction or project.data.summary }}</p>
-  </div>
-</section>
+{{ projectHero(project.data.title, project.data.headline or project.data.title, project.data.introduction or project.data.summary, project.data.image, project.data.featureReferences, project.url) }}
 {% endif %}{% endfor %}
 <div class="muze-section muze-team-meet">
   <section>
@@ -33,6 +17,7 @@ layout: base.njk
       <p class="muze-eyebrow">Muze sponsors</p>
       <h3><a href="{{ eventLink }}">{{ event }} ↗</a></h3>
       <p>{{ eventDate }} · {{ eventPlace }}</p>
+      {{ contextLinks([{kind: "event", title: event, url: eventLink}]) }}
     </aside>
   </section>
 </div>
