@@ -1,6 +1,6 @@
 # Muze websites
 
-The company site, lab and style guide each build to their own static document root. The company site and lab share Eleventy layouts and the approved Muze wordmark. All three use The DS stylesheet.
+The company site, lab and style guide each build to their own static document root. The company site and lab share Eleventy layouts. All three sites use The DS stylesheet and the same typographic wordmark.
 
 ## Run locally
 
@@ -31,6 +31,8 @@ The MEENT feature uses an illustrative photograph of solar rooftops in Nieuwland
 
 Open [the style guide locally](http://localhost:8080/styleguide/) after `npm start`. Its independent static document root is `_site/styleguide/` after `npm run build`. It can be served at a domain root or under a directory. No hostname or deployment is configured for it.
 
-The guide pairs Markdown and HTML specimens, using the repository’s vendored [The DS](https://www.npmjs.com/package/@muze-nl/theds). It documents the [main-branch design at b48b2bc](https://github.com/muze-labs/muze-nl/tree/b48b2bcded04dffa9865955ad248a78e2781c1d0/www). It loads the repository’s shared vendored The DS first, then the original Muze stylesheet in `styleguide/assets/muze.css`. The latter is a verbatim extraction of `www/styles.css` at that commit. The typographic wordmark, grid rhythm and colours therefore reflect that version.
+The guide pairs Markdown and HTML specimens, using the repository’s vendored [The DS](https://www.npmjs.com/package/@muze-nl/theds). It documents the [main-branch design at b48b2bc](https://github.com/muze-labs/muze-nl/tree/b48b2bcded04dffa9865955ad248a78e2781c1d0/www). It loads the repository’s shared vendored The DS first, then the original Muze stylesheet in `styleguide/assets/muze.css`. The latter is a verbatim extraction of `www/styles.css` at that commit. The [Logo entry](http://localhost:8080/styleguide/#logo) shows the current masthead lettering at both sizes. All three sites render it from `content/_includes/wordmark.njk` and `assets/wordmark.css`, which add the smaller `nl` suffix to the original lettering.
 
 Following [solid-design’s component guide](https://github.com/muze-labs/solid-design/), each pattern pairs a Markdown usage note in `content/styleguide/patterns/` with an HTML specimen of the same name in `content/_includes/guide/parts/`. The guide renders the fragment and shows its escaped source. The example page composes those same fragments. Documentation-only styling lives in `styleguide/assets/guide.css`.
+
+The [Contents sidebar](http://localhost:8080/styleguide/#contents) documents the guide’s sticky navigation and its mobile layout. Future lab articles can use the same markup and `assets/contents.css`.

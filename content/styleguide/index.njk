@@ -12,8 +12,8 @@ layout: guide/document.njk
       <a class="muze-text-link" href="example.html">Open the example page →</a>
     </div>
   </header>
-  <div class="guide-layout">
-    <nav class="guide-index" aria-label="On this page">
+  <div class="muze-contents-layout">
+    <nav id="guide-contents" class="muze-contents" tabindex="-1" aria-label="On this page">
       <a href="#using">Using the guide</a>
       {% for group in groups %}<h2>{{ group }}</h2><ul>
         {% for pattern in patterns %}{% if pattern.data.group == group %}
@@ -24,10 +24,12 @@ layout: guide/document.njk
     <div class="guide-catalogue">
       <section id="using" class="guide-section">
         <h2>Using the guide</h2>
-        <p>Load The DS first, then the Muze stylesheet. Use The DS classes and spacing tokens directly. Muze’s <code>muze-*</code> classes add editorial layouts, typography and colour.</p>
+        <p>Load The DS first, followed by the Muze stylesheet, theme and wordmark styles. Use The DS classes and spacing tokens directly. Muze’s <code>muze-*</code> classes add editorial layouts, typography and colour.</p>
         <pre><code>&lt;link rel="stylesheet" href="assets/the-ds.css"&gt;
-&lt;link rel="stylesheet" href="assets/muze.css"&gt;</code></pre>
-        <p><a href="assets/the-ds.css">The DS stylesheet</a> · <a href="assets/muze.css">Muze stylesheet</a> · <a href="assets/site.js">Optional interactions</a></p>
+&lt;link rel="stylesheet" href="assets/muze.css"&gt;
+&lt;link rel="stylesheet" href="assets/theme.css"&gt;
+&lt;link rel="stylesheet" href="assets/wordmark.css"&gt;</code></pre>
+        <p><a href="assets/the-ds.css">The DS stylesheet</a> · <a href="assets/muze.css">Muze stylesheet</a> · <a href="assets/theme.css">Theme stylesheet</a> · <a href="assets/wordmark.css">Wordmark stylesheet</a> · <a href="assets/site.js">Optional interactions</a></p>
       </section>
       {% for group in groups %}{% for pattern in patterns %}{% if pattern.data.group == group %}
         {% set part = "guide/parts/" + pattern.fileSlug + ".njk" %}
@@ -38,6 +40,8 @@ layout: guide/document.njk
           <div class="guide-guidance">{{ pattern.templateContent | safe }}</div>
           {% if pattern.data.demo == "masthead" %}
             <a href="#top">Go to the live masthead ↑</a>
+          {% elif pattern.data.demo == "contents" %}
+            <a href="#guide-contents">Try the guide’s contents navigation ↑</a>
           {% elif pattern.data.demo == "example" %}
             <a href="example.html#feature-title">Open the full-width hero →</a>
           {% else %}

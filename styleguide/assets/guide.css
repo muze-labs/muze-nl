@@ -3,12 +3,6 @@
 .guide-skip:focus { position: fixed; inset-block-start: 0; z-index: 101; background: var(--paper); padding: var(--ds-space-d2); }
 .guide-intro { padding-block: var(--ds-space-x2); }
 .guide-intro h1 { line-height: 1.05; }
-.guide-layout { display: grid; grid-template-columns: minmax(12rem, 0.26fr) minmax(0, 1fr); gap: var(--ds-space-x2); }
-.guide-index { align-self: start; position: sticky; top: var(--ds-space-x4); max-height: calc(100dvh - var(--ds-space-x4)); overflow: auto; padding-block: var(--ds-space); font: .9rem/var(--ds-line-height) var(--sans); }
-.guide-index h2 { margin: var(--ds-space-d2) 0 0; font: 600 .78rem/var(--ds-line-height) var(--sans); color: var(--muted); }
-.guide-index ul { list-style: none; margin: 0; padding: 0; }
-.guide-index a { text-decoration: none; }
-.guide-index a:hover, .guide-index a:focus-visible { text-decoration: underline; }
 .guide-section { padding-block: var(--ds-space-x2); border-bottom: 1px solid var(--line); }
 .guide-section > h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 500; margin: 0; line-height: calc(2 * var(--ds-line-height)); }
 .guide-section > p, .guide-guidance { max-width: 70ch; }
@@ -20,11 +14,12 @@
 .guide-section pre code { color: inherit; background: transparent; }
 .guide-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ds-space); padding-block: var(--ds-space); color: var(--muted); font: .82rem/var(--ds-line-height) var(--sans); }
 @media (max-width: 760px) {
-  .guide-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .guide-index { position: static; max-height: none; border-bottom: 1px solid var(--line); }
-  .guide-index ul { display: flex; flex-wrap: wrap; gap: 0 var(--ds-space); }
   .guide-section { padding-block: var(--ds-space); }
   .guide-specimen { padding: var(--ds-space-d2); }
 }
 .guide-guidance table { width: 100%; margin-block: var(--ds-space); border-collapse: collapse; }
 .guide-guidance :is(th, td) { text-align: left; padding: var(--ds-space-d4); border-bottom: 1px solid var(--line); }
+
+.guide-logo-sizes { display: flex; flex-wrap: wrap; gap: var(--ds-space-x2); }
+.guide-logo-sizes figure { display: grid; align-content: space-between; margin: 0; }
+.guide-logo-sizes figcaption { margin-top: var(--ds-space); font: .8rem/1.5 var(--sans); color: var(--muted); }

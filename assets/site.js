@@ -4,28 +4,26 @@ const themeButton = document.querySelector('.muze-theme-toggle');
 const menuButton = document.querySelector('.muze-menu-toggle');
 const nav = document.querySelector('#primary-nav');
 
-const applyTheme = (theme) => {
-  root.classList.remove('ds-darkmode', 'ds-lightmode', 'ds-darkmode-auto');
-  if (theme === 'dark') {
-    root.classList.add('ds-darkmode');
-    root.dataset.theme = 'dark';
-  } else if (theme === 'light') {
-    root.classList.add('ds-lightmode');
-    root.dataset.theme = 'light';
-  } else {
-    root.classList.add('ds-darkmode-auto');
-    delete root.dataset.theme;
-  }
-};
+const lightPreference = window.matchMedia?.('(prefers-color-scheme: light)');
+let savedTheme;
+try { savedTheme = localStorage.getItem('muze-theme'); } catch { /* Storage is optional. */ }
 
-const savedTheme = localStorage.getItem('muze-theme');
-applyTheme(savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : null);
+function applyTheme() {
+  const theme = savedTheme === 'dark' || savedTheme === 'light'
+    ? savedTheme
+    : lightPreference?.matches ? 'light' : 'dark';
+  root.dataset.theme = theme;
+  root.classList.remove('ds-darkmode-auto');
+  root.classList.toggle('ds-darkmode', theme === 'dark');
+  root.classList.toggle('ds-lightmode', theme === 'light');
+}
 
+applyTheme();
+lightPreference?.addEventListener?.('change', applyTheme);
 themeButton?.addEventListener('click', () => {
-  const current = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  const next = current === 'dark' ? 'light' : 'dark';
-  applyTheme(next);
-  localStorage.setItem('muze-theme', next);
+  savedTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  try { localStorage.setItem('muze-theme', savedTheme); } catch { /* Keep this page’s choice. */ }
 });
 
 menuButton?.addEventListener('click', () => {

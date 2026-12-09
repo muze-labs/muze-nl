@@ -37,6 +37,9 @@ export default function (config) {
   config.addPassthroughCopy({
     "styleguide/assets": "styleguide/assets",
     "assets/the-ds.css": "styleguide/assets/the-ds.css",
+    "assets/theme.css": "styleguide/assets/theme.css",
+    "assets/wordmark.css": "styleguide/assets/wordmark.css",
+    "assets/contents.css": "styleguide/assets/contents.css",
     "assets/site.js": "styleguide/assets/site.js",
     "assets/images/auke.webp": "styleguide/assets/auke.webp",
     "assets/images/nieuwland.webp": "styleguide/assets/nieuwland.webp",
