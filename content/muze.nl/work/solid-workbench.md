@@ -1,0 +1,12 @@
+---
+title: Solid Workbench
+summary: A place to use different apps with the data in your own Solid pod.
+tags: project
+order: 50
+---
+
+The Workbench brings apps together while letting people decide where their data lives. Our [MEENT dashboard](/muze.nl/work/meent.html) builds on this foundation.
+
+We’re exploring what this means for organisations that want control over their data. [Read about data sovereignty in the lab](/lab/data-sovereignty.html).
+
+[Explore Solid Workbench on GitHub](https://github.com/muze-labs/solid-workbench)

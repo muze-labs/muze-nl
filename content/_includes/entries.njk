@@ -1,0 +1,11 @@
+<ul class="muze-entries">
+{% for entry in entries %}
+  {% if not limit or loop.index <= limit %}
+    <li{% if entry.data.tags and 'project' in entry.data.tags %} id="{{ entry.fileSlug }}"{% endif %}>
+      <a href="{{ entry.data.external or entry.url }}">{{ entry.data.title }}</a>
+      {% if entry.data.author %}<small>{{ entry.data.author }}</small>{% endif %}
+      {% if entry.data.external %}{{ entry.templateContent | safe }}{% elif entry.data.summary %}<p>{{ entry.data.summary }}</p>{% endif %}
+    </li>
+  {% endif %}
+{% endfor %}
+</ul>

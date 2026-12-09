@@ -1,0 +1,7 @@
+---
+title: Work
+layout: base.njk
+---
+<h1>Work</h1>
+{% set entries = collections.project | ordered %}
+<div class="muze-index">{% include "entries.njk" %}</div>

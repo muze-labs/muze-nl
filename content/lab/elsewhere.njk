@@ -1,0 +1,26 @@
+---
+title: Elsewhere
+layout: base.njk
+---
+<h1>Elsewhere</h1>
+<p class="muze-lead">Things other people are building, writing and thinking about that caught our attention.</p>
+{% set items = collections.elsewhereEntry | ordered %}
+<nav class="muze-elsewhere-controls" aria-label="Filter by topic">
+  <a href="elsewhere.html">All</a>
+  {% for topic in items | values("topics") %}<a href="?topic={{ topic }}">{{ topic | replace("-", " ") }}</a>{% endfor %}
+  <button class="muze-elsewhere-clear" type="button" hidden>Clear filter</button>
+</nav>
+<nav class="muze-elsewhere-controls" aria-label="Filter by date and kind">
+  {% for month in items | values("month") %}<a href="?date={{ month }}">{{ month }}</a>{% endfor %}
+  {% for kind in items | values("kind") %}<a href="?kind={{ kind }}">{{ kind }}</a>{% endfor %}
+</nav>
+<p class="muze-elsewhere-status" aria-live="polite"></p>
+<div class="muze-archive">
+  {% for item in items %}
+  <article class="muze-elsewhere-item" data-topics="{{ item.data.topics | join(' ') }}" data-kind="{{ item.data.kind }}" data-date="{{ item.data.month }}">
+    <small>{{ item.data.author }} · {{ item.data.kind }} · {{ item.data.month }}</small>
+    <h2><a href="{{ item.data.external }}">{{ item.data.title }}</a></h2>
+    {{ item.templateContent | safe }}
+  </article>
+  {% endfor %}
+</div>

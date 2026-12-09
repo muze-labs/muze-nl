@@ -1,0 +1,9 @@
+---
+title: Beyond the Appocalypse
+tags: essay
+order: 1
+author: Auke van Slooten
+external: https://chrysalisbyauke.substack.com/p/beyond-the-appocalypse
+---
+
+What happens when someone who has never been a programmer builds a dashboard around their own data?

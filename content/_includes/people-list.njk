@@ -1,0 +1,8 @@
+<ul class="muze-people-list">
+{% for person in collections.person | ordered %}
+  <li><a href="{{ person.url }}">
+    <img width="80" height="80" loading="lazy" src="/muze.nl/assets/images/{{ person.fileSlug }}.webp" alt="">
+    <span><strong>{{ person.data.title }}</strong><small>{{ person.data.role }}</small></span>
+  </a></li>
+{% endfor %}
+</ul>

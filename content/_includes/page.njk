@@ -1,0 +1,13 @@
+---
+layout: base.njk
+---
+<article class="muze-detail">
+  <header>
+    {% if tags and "person" in tags %}<a href="/muze.nl/people.html">People</a>
+      <img class="muze-profile-photo" src="/muze.nl/assets/images/{{ page.fileSlug }}.webp" alt="">
+    {% elif tags and "project" in tags %}<a href="/muze.nl/work.html">Work</a>{% endif %}
+    <h1>{{ title }}</h1>
+    {% if summary %}<p class="muze-lead">{{ summary }}</p>{% endif %}
+  </header>
+  <div class="muze-prose">{{ content | safe }}</div>
+</article>
