@@ -2,6 +2,9 @@
 title: Work
 layout: base.njk
 ---
-<h1>Work</h1>
+{% from "components.njk" import pageIntro %}
+<div class="muze-content-page">
+{{ pageIntro(title, "Projects, software and collaborations.") }}
 {% set entries = collections.project | ordered %}
-<div class="muze-index">{% include "entries.njk" %}</div>
+{% set archive = true %}{% include "entries.njk" %}
+</div>

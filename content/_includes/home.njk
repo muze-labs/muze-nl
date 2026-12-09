@@ -1,41 +1,53 @@
 ---
 layout: base.njk
 ---
+{% from "components.njk" import sectionHeading %}
 {% for project in collections.project %}{% if project.fileSlug == feature %}
-<section class="muze-feature" aria-labelledby="feature-title">
-  <div>
-    <p class="muze-label">Featured project <span>/</span> {{ project.data.title }}</p>
+<section class="muze-hero{% if not project.data.photo %} muze-hero-text{% endif %}" aria-labelledby="feature-title">
+  <div class="muze-hero-copy">
+    <p class="muze-eyebrow">Featured project · {{ project.data.title }}</p>
     <h1 id="feature-title">{{ project.data.headline or project.data.title }}</h1>
-    <p class="muze-lead">{{ project.data.introduction or project.data.summary }}</p>
-    <a class="muze-button" href="{{ project.url }}">Explore {{ project.data.title }} →</a>
+    <a class="muze-text-link" href="{{ project.url }}">Explore {{ project.data.title }} →</a>
   </div>
   {% if project.data.photo %}
-  <figure>
+  <figure class="muze-hero-image">
     <img width="1024" height="680" fetchpriority="high" src="/muze.nl/assets/images/{{ project.data.photo }}" alt="{{ project.data.photoAlt }}">
     <figcaption>{{ project.data.caption }} <a href="{{ project.data.source }}">{{ project.data.credit }}</a> · <a href="{{ project.data.license }}">CC BY 2.0</a></figcaption>
   </figure>
   {% endif %}
+  <div class="muze-hero-note">
+    <div class="muze-short-rule" aria-hidden="true"></div>
+    <p>{{ project.data.introduction or project.data.summary }}</p>
+  </div>
 </section>
 {% endif %}{% endfor %}
-<div class="muze-team-row">
-  <section><h2 class="muze-section-title"><a href="/muze.nl/people.html">People</a></h2>{% include "people-list.njk" %}</section>
-  <section class="muze-meet"><h2 class="muze-section-title">Where can you meet us?</h2>
+<div class="muze-section muze-team-meet">
+  <section>
+    {{ sectionHeading("People", "/muze.nl/people.html", "All people") }}
+    {% include "people-list.njk" %}
+  </section>
+  <section class="muze-people-copy">
+    {{ sectionHeading("Where can you meet us?") }}
     {{ content | safe }}
-    <aside><p class="muze-label">Muze sponsors</p><h3><a href="{{ eventLink }}">{{ event }} ↗</a></h3><p>{{ eventDate }} · {{ eventPlace }}</p></aside>
+    <aside class="muze-page-card muze-evidence-box">
+      <p class="muze-eyebrow">Muze sponsors</p>
+      <h3><a href="{{ eventLink }}">{{ event }} ↗</a></h3>
+      <p>{{ eventDate }} · {{ eventPlace }}</p>
+    </aside>
   </section>
 </div>
-<div class="muze-columns">
-  <section><h2 class="muze-section-title"><a href="/muze.nl/work.html">Work</a></h2>
-    {% set entries = collections.project | ordered %}{% set limit = 0 %}
-    <ul class="muze-entries">{% for entry in entries %}{% if entry.fileSlug != feature and loop.index <= 7 %}
-      <li><a href="{{ entry.url }}">{{ entry.data.title }}</a><p>{{ entry.data.summary }}</p></li>
-    {% endif %}{% endfor %}</ul>
+<div class="muze-section muze-lower-grid">
+  <section class="muze-compact-section">
+    {{ sectionHeading("Work", "/muze.nl/work.html", "All work") }}
+    {% set entries = collections.project | ordered %}{% set limit = 7 %}{% set excludeSlug = feature %}{% include "entries.njk" %}
   </section>
-  <section><h2 class="muze-section-title"><a href="/lab/writing.html">Writing</a></h2>
-    {% set entries = collections.essay | ordered %}{% set limit = 2 %}{% include "entries.njk" %}
+  <section class="muze-compact-section">
+    {{ sectionHeading("Writing", "/lab/writing.html", "All writing") }}
+    {% set entries = collections.essay | ordered %}{% set limit = 2 %}{% set excludeSlug = "" %}{% include "entries.njk" %}
   </section>
-  <section><h2 class="muze-section-title"><a href="/lab/elsewhere.html">Elsewhere</a></h2>
+  <section class="muze-compact-section">
+    {{ sectionHeading("Elsewhere", "/lab/elsewhere.html", "All links") }}
     {% set entries = collections.elsewhereEntry | ordered %}{% set limit = 3 %}{% include "entries.njk" %}
   </section>
 </div>
-<section class="muze-week"><h2 class="muze-section-title"><a href="/lab/now.html">Now</a></h2><div>{% include "now.njk" %}</div></section>
+{% include "weekly-section.njk" %}

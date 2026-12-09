@@ -1,7 +1,2 @@
-<article class="muze-person-card">
-  <img class="muze-person-thumb" src="assets/auke.webp" alt="">
-  <div>
-    <h3>Auke van Slooten</h3>
-    <p>Founder · software architect</p>
-  </div>
-</article>
+{% from "components.njk" import personCard %}
+{{ personCard("Auke van Slooten", "Founder · software architect", "assets/auke.webp") }}

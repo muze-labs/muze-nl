@@ -1,4 +1,6 @@
 ---
+tags: labResource
+order: 10
 title: Tools
 summary: The Simply stack, sorted by how mature each part is, followed by experiments we are exploring. Production work for clients is on muze.nl.
 ---

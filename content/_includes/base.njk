@@ -7,6 +7,7 @@
   <title>{{ title }} · {% if site == "lab" %}Muze Lab{% else %}Muze{% endif %}</title>
   {% if summary %}<meta name="description" content="{{ summary | escape }}">{% endif %}
   <link rel="stylesheet" href="/{{ site }}/assets/the-ds.css">
+  <link rel="stylesheet" href="/{{ site }}/assets/muze.css">
   <link rel="stylesheet" href="/{{ site }}/assets/styles.css">
   <link rel="stylesheet" href="/{{ site }}/assets/theme.css">
   <link rel="stylesheet" href="/{{ site }}/assets/wordmark.css">
@@ -15,33 +16,13 @@
 </head>
 <body>
 <a class="muze-skip" href="#main">Skip to content</a>
-<header class="muze-site-header ds-sticky-top">
-  <div class="muze-shell muze-header-inner">
-    <a class="muze-brand" href="/{{ site }}/" aria-label="{% if site == 'lab' %}Muze Lab{% else %}Muze{% endif %} home">
-      {% include "wordmark.njk" %}
-    </a>
-    <button class="muze-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-    <nav id="primary-nav" class="muze-primary-nav" aria-label="Main navigation">
-      {% if site == "lab" %}{% set pages = ["Now","Elsewhere","Writing","Tools","Influences"] %}{% else %}{% set pages = ["Work","People","About"] %}{% endif %}
-      {% for label in pages %}{% set href = "/" + site + "/" + (label | lower) + ".html" %}
-        <a href="{{ href }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ label }}</a>
-      {% endfor %}
-      {% if site == "lab" %}<a class="muze-cross" href="/muze.nl/">muze.nl ↗</a>{% else %}<a class="muze-cross" href="/lab/">Lab ↗</a>{% endif %}
-      <div class="muze-search-control">
-        <button class="muze-search-toggle" type="button" aria-controls="site-search" aria-expanded="false">Search</button>
-        <form class="muze-search-form" id="site-search" data-site="{% if site == 'lab' %}lab.muze.nl{% else %}muze.nl{% endif %}" role="search" hidden>
-          <label class="muze-visually-hidden" for="site-search-query">Search this site with Brave Search</label>
-          <input type="search" id="site-search-query"><button type="submit">Go</button>
-        </form>
-      </div>
-      <button class="muze-theme-toggle" type="button" aria-label="Switch light or dark theme">Light / dark</button>
-    </nav>
-  </div>
-</header>
+{% include "masthead.njk" %}
 <main id="main" class="muze-shell">{{ content | safe }}</main>
-<footer class="muze-shell muze-footer">
-  <a href="/muze.nl/about.html">Muze B.V. · Enschede</a>
+<footer class="muze-shell muze-about">
+  <p><a href="/muze.nl/about.html">Muze B.V. · Enschede</a></p>
+  <nav aria-label="Contact">
   <a href="mailto:info@muze.nl">info@muze.nl</a>
   <a href="https://github.com/muze-nl">GitHub ↗</a>
+  </nav>
 </footer>
 </body></html>

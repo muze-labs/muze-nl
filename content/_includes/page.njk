@@ -1,13 +1,31 @@
 ---
 layout: base.njk
 ---
-<article class="muze-detail">
-  <header>
-    {% if tags and "person" in tags %}<a href="/muze.nl/people.html">People</a>
-      <img class="muze-profile-photo" src="/muze.nl/assets/images/{{ page.fileSlug }}.webp" alt="">
-    {% elif tags and "project" in tags %}<a href="/muze.nl/work.html">Work</a>{% endif %}
-    <h1>{{ title }}</h1>
-    {% if summary %}<p class="muze-lead">{{ summary }}</p>{% endif %}
-  </header>
-  <div class="muze-prose">{{ content | safe }}</div>
+{% from "components.njk" import pageIntro %}
+<article class="muze-content-page">
+  {% if tags and "person" in tags %}
+    {{ pageIntro(title, summary, "People", "/muze.nl/people.html") }}
+    <div class="muze-profile-layout">
+      <figure>
+        <img class="muze-person-portrait" src="/muze.nl/assets/images/{{ page.fileSlug }}.webp" alt="">
+        <figcaption class="muze-profile-meta">{{ role }}</figcaption>
+      </figure>
+      <div class="muze-prose">{{ content | safe }}</div>
+    </div>
+  {% else %}
+    {% if tags and "project" in tags %}{{ pageIntro(title, summary, "Work", "/muze.nl/work.html") }}
+    {% else %}{{ pageIntro(title, summary) }}{% endif %}
+    {% if site == "lab" %}{% set article = content | articleContents %}{% endif %}
+    {% if article and article.links.length %}
+      <div class="muze-contents-layout">
+        <nav class="muze-contents" aria-label="On this page">
+          <h2>On this page</h2>
+          <ul>{% for link in article.links %}<li><a href="#{{ link.id | escape }}">{{ link.title | escape }}</a></li>{% endfor %}</ul>
+        </nav>
+        <div class="muze-prose">{{ article.html | safe }}</div>
+      </div>
+    {% else %}
+      <div class="muze-prose">{{ content | safe }}</div>
+    {% endif %}
+  {% endif %}
 </article>

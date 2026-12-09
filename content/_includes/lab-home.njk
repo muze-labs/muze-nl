@@ -1,15 +1,30 @@
 ---
 layout: base.njk
 ---
-<section class="muze-lab-feature">
-  <p class="muze-label">Muze Lab</p>
-  <h1>{{ headline }}</h1>
-  <p class="muze-lead">{{ summary }}</p>
-  <div class="muze-lab-action">{{ content | safe }}</div>
+{% from "components.njk" import sectionHeading %}
+<section class="muze-hero muze-hero-text" aria-labelledby="lab-headline">
+  <div class="muze-hero-copy">
+    <p class="muze-eyebrow">Muze Lab</p>
+    <h1 id="lab-headline">{{ headline }}</h1>
+  </div>
+  <div class="muze-hero-note">
+    <p class="muze-hero-note-title">{{ summary }}</p>
+    <div class="muze-short-rule" aria-hidden="true"></div>
+    {{ content | safe }}
+  </div>
 </section>
-<div class="muze-columns">
-  <section><h2 class="muze-section-title"><a href="/lab/tools.html">Tools</a></h2><p>The Simply stack, browser experiments and the software we use in our own work.</p><a href="/lab/influences.html">What shaped our thinking →</a></section>
-  <section><h2 class="muze-section-title"><a href="/lab/elsewhere.html">Elsewhere</a></h2>{% set limit = 3 %}{% set entries = collections.elsewhereEntry | ordered %}{% include "entries.njk" %}</section>
-  <section><h2 class="muze-section-title"><a href="/lab/writing.html">Writing</a></h2>{% set limit = 2 %}{% set entries = collections.essay | ordered %}{% include "entries.njk" %}</section>
+<div class="muze-section muze-lower-grid">
+  <section class="muze-compact-section">
+    {{ sectionHeading("From the lab") }}
+    {% set entries = collections.labResource | ordered %}{% include "entries.njk" %}
+  </section>
+  <section class="muze-compact-section">
+    {{ sectionHeading("Elsewhere", "/lab/elsewhere.html", "All links") }}
+    {% set limit = 3 %}{% set entries = collections.elsewhereEntry | ordered %}{% include "entries.njk" %}
+  </section>
+  <section class="muze-compact-section">
+    {{ sectionHeading("Writing", "/lab/writing.html", "All writing") }}
+    {% set limit = 2 %}{% set entries = collections.essay | ordered %}{% include "entries.njk" %}
+  </section>
 </div>
-<section class="muze-week"><h2 class="muze-section-title"><a href="/lab/now.html">Now</a></h2><div>{% include "now.njk" %}</div></section>
+{% include "weekly-section.njk" %}

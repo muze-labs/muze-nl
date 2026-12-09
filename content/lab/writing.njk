@@ -2,6 +2,9 @@
 title: Writing
 layout: base.njk
 ---
-<h1>Writing</h1>
+{% from "components.njk" import pageIntro %}
+<div class="muze-content-page">
+{{ pageIntro(title, "") }}
 {% set entries = collections.essay | ordered %}
-<div class="muze-index">{% include "entries.njk" %}</div>
+{% set archive = true %}{% include "entries.njk" %}
+</div>

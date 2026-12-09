@@ -1,0 +1,28 @@
+{% macro sectionHeading(title, href, action, summary) %}
+<header class="muze-section-heading">
+  <h2>{{ title | escape }}</h2>
+  <span class="muze-section-rule" aria-hidden="true"></span>
+  {% if summary %}<p>{{ summary | escape }}</p>{% endif %}
+  {% if href %}<a href="{{ href | escape }}">{{ action | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+</header>
+{% endmacro %}
+
+{% macro pageIntro(title, summary, label, parent) %}
+<header class="muze-page-intro">
+  <div>
+    {% if label %}<p class="muze-eyebrow">{% if parent %}<a href="{{ parent }}">{{ label | escape }}</a>{% else %}{{ label | escape }}{% endif %}</p>{% endif %}
+    <h1>{{ title | escape }}</h1>
+  </div>
+  {% if summary %}<div class="muze-page-intro-copy"><p>{{ summary | escape }}</p></div>{% endif %}
+</header>
+{% endmacro %}
+
+{% macro personCard(name, role, image, href, level=3) %}
+<article class="muze-person-card">
+  <img class="muze-person-thumb" loading="lazy" src="{{ image | escape }}" alt="">
+  <div>
+    <h{{ level }}>{% if href %}<a href="{{ href | escape }}">{{ name | escape }}</a>{% else %}{{ name | escape }}{% endif %}</h{{ level }}>
+    <p>{{ role | escape }}</p>
+  </div>
+</article>
+{% endmacro %}

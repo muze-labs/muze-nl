@@ -2,16 +2,21 @@
 title: Now
 layout: base.njk
 ---
-<h1>Now</h1>
-<p class="muze-lead">Weekly notes from the workshop, reviewed by someone at Muze before publication.</p>
+{% from "components.njk" import pageIntro %}
+<div class="muze-content-page">
+{{ pageIntro(title, "Weekly notes from the workshop, reviewed by someone at Muze before publication.") }}
+{% set noteLevel = 2 %}
 {% include "now.njk" %}
 {% if collections.weekly.length > 1 %}
-<h2>Previous notes</h2>
-{% for note in collections.weekly %}{% if not loop.first %}
-<article id="{{ note.fileSlug }}">
-  <time datetime="{{ note.date | isoDay }}">{{ note.date | isoDay }}</time>
-  <h3>{{ note.data.title }}</h3>
-  {{ note.templateContent | safe }}
-</article>
-{% endif %}{% endfor %}
+  <h2>Previous notes</h2>
+  <div class="muze-page-grid muze-three">
+    {% for note in collections.weekly %}{% if not loop.first %}
+      <article class="muze-page-card" id="{{ note.fileSlug }}">
+        <time class="muze-profile-meta" datetime="{{ note.date | isoDay }}">{{ note.date | isoDay }}</time>
+        <h3>{{ note.data.title }}</h3>
+        {{ note.templateContent | safe }}
+      </article>
+    {% endif %}{% endfor %}
+  </div>
 {% endif %}
+</div>

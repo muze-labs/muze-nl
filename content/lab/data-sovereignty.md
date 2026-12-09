@@ -1,4 +1,6 @@
 ---
+tags: labResource
+order: 20
 title: Data sovereignty
 summary: How can organisations change applications and still keep control of their data?
 ---

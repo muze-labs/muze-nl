@@ -1,8 +1,10 @@
 {% set note = collections.weekly | first %}
 {% if note %}
-  <time datetime="{{ note.date | isoDay }}">{{ note.date | isoDay }}</time>
-  <h3>{{ note.data.title }}</h3>
-  {{ note.templateContent | safe }}
+  <article class="muze-page-card">
+    <time class="muze-profile-meta" datetime="{{ note.date | isoDay }}">{{ note.date | isoDay }}</time>
+    <h{{ noteLevel or 3 }}>{{ note.data.title }}</h{{ noteLevel or 3 }}>
+    {{ note.templateContent | safe }}
+  </article>
 {% else %}
   <p>Our first weekly note is being prepared.</p>
 {% endif %}

@@ -1,5 +1,6 @@
 import { cp, mkdir } from "node:fs/promises";
 import path from "node:path";
+import { parseDocument, DomUtils } from "htmlparser2";
 
 const sites = { "muze.nl": "muze.nl", lab: "lab.muze.nl" };
 
@@ -24,6 +25,26 @@ export default function (config) {
     .sort((a, b) => b.date - a.date));
   config.addFilter("isoDay", date => date.toISOString().slice(0, 10));
 
+  // Assemble the long-form contents from the rendered Markdown, including linked headings.
+  config.addFilter("articleContents", (html) => {
+    const doc = parseDocument(html);
+    const headings = DomUtils.getElementsByTagName("h2", doc.children);
+    if (headings.length < 2) return { html, links: [] };
+    const used = new Set(DomUtils.findAll(el => el.attribs.id, doc.children).map(el => el.attribs.id));
+    const links = headings.map(el => {
+      const title = DomUtils.textContent(el).trim();
+      if (!el.attribs.id) {
+        const stem = config.getFilter("slugify")(title) || "section";
+        let id = stem;
+        for (let n = 2; used.has(id); n++) id = stem + "-" + n;
+        el.attribs.id = id;
+        used.add(id);
+      }
+      return { title, id: el.attribs.id };
+    });
+    return { html: DomUtils.getInnerHTML(doc), links };
+  });
+
   // Content uses one path per page in both builds. Published sites have separate roots.
   config.addTransform("site-links", function (html) {
     if (!this.page.outputPath || !this.page.outputPath.endsWith(".html")) return html;
@@ -36,6 +57,7 @@ export default function (config) {
   });
   config.addPassthroughCopy({
     "styleguide/assets": "styleguide/assets",
+    "assets/muze.css": "styleguide/assets/muze.css",
     "assets/the-ds.css": "styleguide/assets/the-ds.css",
     "assets/theme.css": "styleguide/assets/theme.css",
     "assets/wordmark.css": "styleguide/assets/wordmark.css",

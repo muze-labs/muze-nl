@@ -1,0 +1,28 @@
+<header class="muze-site-header ds-sticky-top">
+  <div class="muze-shell muze-header-inner">
+    <a class="muze-brand" href="{% if site == 'styleguide' %}index.html{% else %}/{{ site }}/{% endif %}" aria-label="{% if site == 'lab' %}Muze Lab{% elif site == 'styleguide' %}Muze style guide{% else %}Muze{% endif %} home">
+      {% include "wordmark.njk" %}
+    </a>
+    <button class="muze-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" class="muze-primary-nav" aria-label="Main navigation">
+      {% if site == "styleguide" %}
+        <a href="index.html">Style guide</a>
+        <a href="example.html">Example page</a>
+      {% else %}
+        {% if site == "lab" %}{% set pages = ["Now","Elsewhere","Writing","Tools","Influences"] %}{% else %}{% set pages = ["Work","People","About"] %}{% endif %}
+        {% for label in pages %}{% set href = "/" + site + "/" + (label | lower) + ".html" %}
+          <a href="{{ href }}"{% if page.url == href %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+        {% if site == "lab" %}<a class="muze-cross" href="/muze.nl/">muze.nl ↗</a>{% else %}<a class="muze-cross" href="/lab/">Lab ↗</a>{% endif %}
+      {% endif %}
+      <div class="muze-search-control">
+        <button class="muze-search-toggle" type="button" aria-controls="site-search" aria-expanded="false">Search</button>
+        <form class="muze-search-form" id="site-search" data-site="{% if site == 'lab' %}lab.muze.nl{% else %}muze.nl{% endif %}" role="search" hidden>
+          <label class="muze-visually-hidden" for="site-search-query">Search this site with Brave Search</label>
+          <input type="search" id="site-search-query"><button type="submit">Go</button>
+        </form>
+      </div>
+      <button class="muze-theme-toggle" type="button" {% if site != 'styleguide' %}aria-label="Switch light or dark theme"{% endif %}>Light / dark</button>
+    </nav>
+  </div>
+</header>
