@@ -23,3 +23,11 @@
 .muze-guide-logo-sizes { display: flex; flex-wrap: wrap; gap: var(--ds-space-x2); }
 .muze-guide-logo-sizes figure { display: grid; align-content: space-between; margin: 0; }
 .muze-guide-logo-sizes figcaption { margin-top: var(--ds-space); font: .8rem/1.5 var(--muze-sans); color: var(--muze-muted); }
+
+.muze-guide-columns {
+  display: grid;
+  grid-template-columns: var(--muze-columns);
+  gap: var(--ds-space-d2) var(--muze-gutter);
+  margin-block-start: var(--ds-space);
+}
+.muze-guide-columns > span { block-size: var(--ds-space); background: var(--muze-soft); border-block-start: 2px solid var(--muze-rule); }
