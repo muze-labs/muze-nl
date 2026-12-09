@@ -37,3 +37,13 @@
   --muze-soft: #222220;
   --muze-accent: var(--muze-accent-dark);
 }
+
+:root[data-theme='light'] :is(.muze-eyebrow, .muze-label, .muze-contents h2) {
+  font-weight: 700;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) :is(.muze-eyebrow, .muze-label, .muze-contents h2) {
+    font-weight: 700;
+  }
+}
