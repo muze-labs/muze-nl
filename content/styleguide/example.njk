@@ -1,0 +1,17 @@
+---
+title: Example page
+layout: guide/document.njk
+---
+<main id="guide-content">
+  {% include "guide/parts/hero.njk" %}
+  <section id="work" class="muze-section muze-shell">
+    {% include "guide/parts/section-heading.njk" %}
+    {% include "guide/parts/cards.njk" %}
+    {% include "guide/parts/context-links.njk" %}
+  </section>
+  <div class="muze-section muze-shell muze-lower-grid">
+    <section><h2>Writing</h2>{% include "guide/parts/features.njk" %}</section>
+    <section><h2>People</h2>{% include "guide/parts/people.njk" %}</section>
+    <section><h2>Meet us</h2>{% include "guide/parts/events.njk" %}</section>
+  </div>
+</main>

@@ -34,6 +34,13 @@ export default function (config) {
       return attr + '="' + origin + "/";
     });
   });
+  config.addPassthroughCopy({
+    "styleguide/assets": "styleguide/assets",
+    "assets/the-ds.css": "styleguide/assets/the-ds.css",
+    "assets/site.js": "styleguide/assets/site.js",
+    "assets/images/auke.webp": "styleguide/assets/auke.webp",
+    "assets/images/nieuwland.webp": "styleguide/assets/nieuwland.webp",
+  });
   // Each output is a self-contained document root with real files, including on Windows.
   for (const dir of ["assets", "brand/muze-logo-bundle/svg"]) config.addWatchTarget(dir);
   config.on("eleventy.after", async () => {
@@ -47,7 +54,7 @@ export default function (config) {
   config.setServerOptions({
     onRequest: { "/": () => ({ status: 302, headers: { Location: "/muze.nl/" }, body: "" }) },
     messageOnStart: ({ options }) =>
-      `Muze: http://localhost:${options.port}/muze.nl/\nLab:  http://localhost:${options.port}/lab/`,
+      `Muze: http://localhost:${options.port}/muze.nl/\nLab:  http://localhost:${options.port}/lab/\nGuide: http://localhost:${options.port}/styleguide/`,
   });
   return { dir: { input: "content", output }, markdownTemplateEngine: false };
 }

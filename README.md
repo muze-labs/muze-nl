@@ -1,6 +1,6 @@
 # Muze websites
 
-The company site and the lab share Eleventy layouts, the approved Muze wordmark and The DS stylesheet. Each builds to its own static document root.
+The company site, lab and style guide each build to their own static document root. The company site and lab share Eleventy layouts and the approved Muze wordmark. All three use The DS stylesheet.
 
 ## Run locally
 
@@ -26,3 +26,11 @@ Run `npm run build` for the two static sites in `_site/muze.nl/` and `_site/lab/
 ## Images
 
 The MEENT feature uses an illustrative photograph of solar rooftops in Nieuwland, Amersfoort, by [Eneco Group](https://www.flickr.com/photos/52771707@N07/5600325194/), under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The image was resized and converted to WebP; the layout crops it to fit. Team portraits come from the existing muze.nl team pages. Logo sources, exports and font licences are in `brand/muze-logo-bundle/`.
+
+## Web style guide
+
+Open [the style guide locally](http://localhost:8080/styleguide/) after `npm start`. Its independent static document root is `_site/styleguide/` after `npm run build`. It can be served at a domain root or under a directory. No hostname or deployment is configured for it.
+
+The guide pairs Markdown and HTML specimens, using the repository’s vendored [The DS](https://www.npmjs.com/package/@muze-nl/theds). It documents the [main-branch design at b48b2bc](https://github.com/muze-labs/muze-nl/tree/b48b2bcded04dffa9865955ad248a78e2781c1d0/www). It loads the repository’s shared vendored The DS first, then the original Muze stylesheet in `styleguide/assets/muze.css`. The latter is a verbatim extraction of `www/styles.css` at that commit. The typographic wordmark, grid rhythm and colours therefore reflect that version.
+
+Following [solid-design’s component guide](https://github.com/muze-labs/solid-design/), each pattern pairs a Markdown usage note in `content/styleguide/patterns/` with an HTML specimen of the same name in `content/_includes/guide/parts/`. The guide renders the fragment and shows its escaped source. The example page composes those same fragments. Documentation-only styling lives in `styleguide/assets/guide.css`.
