@@ -4,14 +4,27 @@ import { parseDocument, DomUtils } from "htmlparser2";
 
 const sites = { "muze.nl": "muze.nl", lab: "lab.muze.nl" };
 
+function contextReferences(data) {
+  const links = [...(data.references || [])];
+  if (data.external && !links.some(link => link.url === data.external)) {
+    links.push({ kind: "source", title: data.sourceName || new URL(data.external).hostname, url: data.external });
+  }
+  for (const topic of data.topics || []) {
+    const title = topic.replaceAll("-", " ").replace(/\bai\b/g, "AI").replace(/^./, c => c.toUpperCase());
+    links.push({ kind: "topic", title, url: "/lab/elsewhere.html?topic=" + encodeURIComponent(topic) });
+  }
+  return links;
+}
+
 export default function (config) {
   const preview = process.env.ELEVENTY_RUN_MODE === "serve";
   const output = preview ? "_preview" : "_site";
 
   config.addGlobalData("layout", "page.njk");
   config.addGlobalData("eleventyComputed", {
+    contextReferences,
     permalink: data => {
-      if (data.external || data.tags?.includes("note")) return false;
+      if (data.tags?.includes("note") && data.approved !== true) return false;
       return data.page.filePathStem + ".html";
     },
     site: data => data.page.filePathStem.split("/")[1],
@@ -20,17 +33,6 @@ export default function (config) {
     (a.data.order ?? 100) - (b.data.order ?? 100) || a.data.title.localeCompare(b.data.title)
   ));
   config.addFilter("values", (items, key) => [...new Set(items.flatMap(item => item.data[key]))].sort());
-  config.addFilter("overviewLinks", data => {
-    const links = [...(data.references || [])];
-    if (data.sourceName && data.external) {
-      links.push({ kind: "source", title: data.sourceName, url: data.external });
-    }
-    for (const topic of data.topics || []) {
-      const title = topic.replaceAll("-", " ").replace(/\bai\b/g, "AI").replace(/^./, c => c.toUpperCase());
-      links.push({ kind: "topic", title, url: "/lab/elsewhere.html?topic=" + encodeURIComponent(topic) });
-    }
-    return links;
-  });
   config.addCollection("weekly", api => api.getFilteredByTag("note")
     .filter(item => item.data.approved === true)
     .sort((a, b) => b.date - a.date));

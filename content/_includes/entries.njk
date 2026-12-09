@@ -4,11 +4,10 @@
   {% for entry in entries %}
     {% if (not limit or loop.index <= limit) and entry.fileSlug != excludeSlug %}
       <article{% if archive %} class="muze-page-card"{% endif %}{% if "project" in entry.data.tags %} id="{{ entry.fileSlug }}"{% endif %}>
-        <h{{ level }}><a href="{{ entry.data.external or entry.url }}">{{ entry.data.title | escape }}</a></h{{ level }}>
+        <h{{ level }}><a href="{{ entry.url }}">{{ entry.data.title | escape }}</a></h{{ level }}>
         {% if entry.data.external %}{{ entry.templateContent | safe }}{% elif entry.data.summary %}<p>{{ entry.data.summary | escape }}</p>{% endif %}
         {% if entry.data.author %}<p class="muze-byline">{{ entry.data.author | escape }}</p>{% endif %}
-        {{ contextLinks(entry.data | overviewLinks) }}
-        {{ contextLinks(entry.data.technology) }}
+        {{ contextLinks(entry.data.contextReferences if entry.data.contextReferences.length else entry.data.technology, true) }}
       </article>
     {% endif %}
   {% endfor %}

@@ -11,7 +11,7 @@ layout: base.njk
     <p class="muze-hero-note-title">{{ summary }}</p>
     <div class="muze-short-rule" aria-hidden="true"></div>
     {{ content | safe }}
-    {{ contextLinks(references) }}
+    {{ contextLinks(references, true) }}
   </div>
 </section>
 <div class="muze-section muze-lower-grid">

@@ -27,10 +27,10 @@
 </article>
 {% endmacro %}
 
-{% macro contextLinks(links) %}
+{% macro contextLinks(links, overview=false) %}
 {% if links and links.length %}
-<div class="muze-context-links">
-  {%- for link in links %}
+<div class="muze-context-links{% if overview %} muze-context-preview{% endif %}">
+  {%- for link in ([links[0]] if overview else links) %}
     {%- if link.url %}<a href="{{ link.url | escape }}"><span>{{ link.kind | escape }}</span> {{ link.title | escape }} <span class="muze-link-arrow" aria-hidden="true">→</span></a>
     {%- else %}<span>{{ link.kind | escape }} · {{ link.title | escape }} (link pending)</span>{% endif %}
   {%- endfor %}
@@ -55,7 +55,7 @@
   <div class="muze-hero-note">
     <div class="muze-short-rule" aria-hidden="true"></div>
     <p>{{ introduction | escape }}</p>
-    {{ contextLinks(featureRefs) }}
+    {{ contextLinks(featureRefs, projectUrl) }}
   </div>
 </section>
 {% endmacro %}

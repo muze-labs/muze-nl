@@ -17,7 +17,7 @@ layout: base.njk
       <p class="muze-eyebrow">Muze sponsors</p>
       <h3><a href="{{ eventLink }}">{{ event }} <span class="muze-link-arrow" aria-hidden="true">↗</span></a></h3>
       <p>{{ eventDate }} · {{ eventPlace }}</p>
-      {{ contextLinks([{kind: "event", title: event, url: eventLink}]) }}
+      {{ contextLinks([{kind: "event", title: event, url: eventLink}], true) }}
     </aside>
   </section>
 </div>

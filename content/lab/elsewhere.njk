@@ -19,9 +19,9 @@ layout: base.njk
   {% for item in items %}
   <article class="muze-elsewhere-item" data-topics="{{ item.data.topics | join(' ') }}" data-kind="{{ item.data.kind }}" data-date="{{ item.data.month }}">
     <p class="muze-elsewhere-meta">{{ item.data.author }} · {{ item.data.kind }} · {{ item.data.month }}</p>
-    <h2><a href="{{ item.data.external }}">{{ item.data.title }}</a></h2>
+    <h2><a href="{{ item.url }}">{{ item.data.title }}</a></h2>
     {{ item.templateContent | safe }}
-    {{ contextLinks(item.data | overviewLinks) }}
+    {{ contextLinks(item.data.contextReferences, true) }}
   </article>
   {% endfor %}
 </div>

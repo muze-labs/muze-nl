@@ -14,7 +14,11 @@ layout: base.njk
     </div>
   {% else %}
     {% if tags and "project" in tags %}{{ pageIntro(title, summary, "Work", "/muze.nl/work.html") }}
+    {% elif tags and "essay" in tags %}{{ pageIntro(title, summary, "Writing", "/lab/writing.html") }}
+    {% elif tags and "elsewhereEntry" in tags %}{{ pageIntro(title, summary, "Elsewhere", "/lab/elsewhere.html") }}
+    {% elif tags and "note" in tags %}{{ pageIntro(title, summary, "Now", "/lab/now.html") }}
     {% else %}{{ pageIntro(title, summary) }}{% endif %}
+    {% if external and author %}<p class="muze-byline">{{ author | escape }}</p>{% endif %}
     {% if site == "lab" %}{% set article = content | articleContents %}{% endif %}
     {% if article and article.links.length %}
       <div class="muze-contents-layout">
@@ -31,7 +35,7 @@ layout: base.njk
   {% if technology %}
     <section class="muze-section"><h2>Technology used</h2>{{ contextLinks(technology) }}</section>
   {% endif %}
-  {% if tags and "project" in tags and references %}
-    <section class="muze-section"><h2>Further reading</h2>{{ contextLinks(references) }}</section>
+  {% if contextReferences.length %}
+    <section class="muze-section"><h2>Further reading</h2>{{ contextLinks(contextReferences) }}</section>
   {% endif %}
 </article>
