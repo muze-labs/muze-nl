@@ -5,7 +5,7 @@
     <time class="muze-profile-meta" datetime="{{ note.date | isoDay }}">{{ note.date | isoDay }}</time>
     <h{{ noteLevel or 3 }}><a href="{{ note.url }}">{{ note.data.title }}</a></h{{ noteLevel or 3 }}>
     {{ note.templateContent | safe }}
-    {{ contextLinks(note.data.references, true) }}
+    {{ contextLinks(note.data | summaryLinks, true) }}
   </article>
 {% else %}
   <p>Our first weekly note is being prepared.</p>

@@ -26,6 +26,10 @@ technology:
   - kind: schema
     title: OD-JSONTag
     url: https://github.com/muze-nl/od-jsontag
+summaryLinks:
+  - SLO Open Data
+  - SimplyStore
+  - Curriculum store
 ---
 
 We help SLO make curriculum information available to people and software. Visitors can explore the data in a browser and developers can use the API to build their own applications.

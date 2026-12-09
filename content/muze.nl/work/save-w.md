@@ -10,6 +10,9 @@ references:
   - kind: "client"
     title: "Antea Group"
     url: "https://anteagroup.nl/"
+summaryLinks:
+  - Save-W
+  - Antea Group
 ---
 
 For Antea Group, Muze turned a specialist Excel spreadsheet into Save-W, a public web tool for assessing the risk to people near a wind turbine if it fails. We translated the spreadsheet’s calculations into server-side software and built a reporting system that generates readable PDFs and preserves them for later reference.

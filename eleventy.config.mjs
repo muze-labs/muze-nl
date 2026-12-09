@@ -29,6 +29,16 @@ export default function (config) {
     },
     site: data => data.page.filePathStem.split("/")[1],
   });
+  config.addFilter("summaryLinks", data => {
+    const links = [...data.contextReferences, ...(data.technology || [])];
+    return (data.summaryLinks || []).map(key => {
+      const matches = links.filter(link => link.title === key || link.url === key);
+      if (matches.length !== 1) {
+        throw new Error(`${data.page.inputPath}: summaryLinks entry "${key}" must identify one reference by title or URL.`);
+      }
+      return matches[0];
+    });
+  });
   config.addFilter("ordered", items => [...items].sort((a, b) =>
     (a.data.order ?? 100) - (b.data.order ?? 100) || a.data.title.localeCompare(b.data.title)
   ));

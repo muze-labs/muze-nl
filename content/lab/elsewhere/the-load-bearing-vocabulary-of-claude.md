@@ -17,6 +17,10 @@ references:
   - kind: "tool"
     title: "Claude"
     url: "https://claude.ai/"
+summaryLinks:
+  - Detector
+  - Claude
+  - Reliability
 ---
 
 A project clustering language patterns in Claude-generated GitHub pull requests. Interesting as a way of looking for the linguistic fingerprints and repeated structures of AI-generated work.

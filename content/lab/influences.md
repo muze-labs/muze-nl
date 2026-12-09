@@ -7,6 +7,8 @@ references:
   - kind: "archive"
     title: "Muze labs on GitHub"
     url: "https://github.com/muze-labs"
+summaryLinks:
+  - Muze labs on GitHub
 ---
 
 ## Talks and inspiration

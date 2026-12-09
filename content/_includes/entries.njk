@@ -7,7 +7,7 @@
         <h{{ level }}><a href="{{ entry.url }}">{{ entry.data.title | escape }}</a></h{{ level }}>
         {% if entry.data.external %}{{ entry.templateContent | safe }}{% elif entry.data.summary %}<p>{{ entry.data.summary | escape }}</p>{% endif %}
         {% if entry.data.author %}<p class="muze-byline">{{ entry.data.author | escape }}</p>{% endif %}
-        {{ contextLinks(entry.data.contextReferences if entry.data.contextReferences.length else entry.data.technology, true) }}
+        {{ contextLinks(entry.data | summaryLinks, true) }}
       </article>
     {% endif %}
   {% endfor %}

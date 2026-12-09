@@ -10,6 +10,9 @@ references:
   - kind: "related"
     title: "Save-W"
     url: "/muze.nl/work/save-w.html"
+summaryLinks:
+  - IX Renewables
+  - Save-W
 ---
 
 A turbine failure offshore means arranging a crew, hiring equipment and getting both to the site. Weather and travel time affect what a repair will cost and when the turbine can return to service.

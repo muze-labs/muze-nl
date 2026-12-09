@@ -12,6 +12,10 @@ references:
   - kind: "technology"
     title: "Solid"
     url: "https://solidproject.org/"
+summaryLinks:
+  - Metro OIDC
+  - Solid
+  - Solid Community Forum
 ---
 
 An early public discussion of Metro OIDC, OAuth 2.1, PKCE and DPoP for Solid applications.

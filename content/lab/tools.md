@@ -11,6 +11,9 @@ references:
   - kind: "work"
     title: "Muze projects"
     url: "/muze.nl/work.html"
+summaryLinks:
+  - Simply stack
+  - Muze projects
 ---
 {% from "components.njk" import contextLinks %}
 

@@ -21,7 +21,7 @@ layout: base.njk
     <p class="muze-elsewhere-meta">{{ item.data.author }} · {{ item.data.kind }} · {{ item.data.month }}</p>
     <h2><a href="{{ item.url }}">{{ item.data.title }}</a></h2>
     {{ item.templateContent | safe }}
-    {{ contextLinks(item.data.contextReferences, true) }}
+    {{ contextLinks(item.data | summaryLinks, true) }}
   </article>
   {% endfor %}
 </div>

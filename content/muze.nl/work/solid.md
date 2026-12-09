@@ -20,6 +20,10 @@ technology:
   - kind: storage
     title: Solid CRUD
     url: https://github.com/pdsinterop/php-solid-crud
+summaryLinks:
+  - PHP Solid Server
+  - Utonomy
+  - Solid CRUD
 ---
 
 Our PHP-based Solid servers handle identity and storage. We run them in production and help organisations develop applications that use them.

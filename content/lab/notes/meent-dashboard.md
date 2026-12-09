@@ -19,6 +19,10 @@ references:
   - kind: "project"
     title: "Solid Workbench"
     url: "/muze.nl/work/solid-workbench.html"
+summaryLinks:
+  - MEENT
+  - Seita Energy Flexibility
+  - Solid Workbench
 ---
 
 We’re bringing household consumption, community totals and Seita’s forecasts into one dashboard. The work builds on our Solid identity and storage servers and Solid Workbench.

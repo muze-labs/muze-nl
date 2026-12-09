@@ -20,6 +20,10 @@ technology:
   - kind: linked data
     title: OLDM
     url: https://github.com/muze-nl/oldm
+summaryLinks:
+  - Solid Workbench
+  - SimplyFlow
+  - Metro
 ---
 
 The Workbench brings apps together while letting people decide where their data lives. Our [MEENT dashboard](/muze.nl/work/meent.html) builds on this foundation.

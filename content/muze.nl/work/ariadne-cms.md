@@ -15,4 +15,7 @@ technology:
   - kind: library
     title: Ariadne Component Library
     url: https://github.com/Ariadne-CMS/arc
+summaryLinks:
+  - Ariadne CMS
+  - Ariadne documentation
 ---

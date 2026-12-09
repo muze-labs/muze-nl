@@ -72,6 +72,9 @@ technology:
   - kind: identity and storage
     title: Solid servers
     url: /muze.nl/work/solid.html
+summaryLinks:
+  - MEENT at Waag Futurelab
+  - Solid Workbench
 ---
 
 Muze provides the Solid identity and storage servers for MEENT. We bring the expertise to run them and build the applications that use them.

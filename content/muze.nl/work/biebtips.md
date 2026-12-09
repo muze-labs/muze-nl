@@ -10,6 +10,9 @@ references:
   - kind: "field test"
     title: "Bieb.tips at NBD Biblion"
     url: "https://www.nbdbiblion.nl/index.php/over-nbd-biblion/nieuws/balanced-choices-zet-volgende-stap-met-gebruikerstest-van-biebtips"
+summaryLinks:
+  - Balanced Choices at Waag Futurelab
+  - Bieb.tips at NBD Biblion
 ---
 
 [Meet the people at Muze](/muze.nl/people.html)

@@ -30,7 +30,7 @@
 {% macro contextLinks(links, overview=false) %}
 {% if links and links.length %}
 <div class="muze-context-links{% if overview %} muze-context-preview{% endif %}">
-  {%- for link in ([links[0]] if overview else links) %}
+  {%- for link in links %}
     {%- if link.url %}<a href="{{ link.url | escape }}"><span>{{ link.kind | escape }}</span> {{ link.title | escape }} <span class="muze-link-arrow" aria-hidden="true">→</span></a>
     {%- else %}<span>{{ link.kind | escape }} · {{ link.title | escape }} (link pending)</span>{% endif %}
   {%- endfor %}

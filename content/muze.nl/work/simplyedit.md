@@ -11,4 +11,7 @@ references:
   - kind: "docs"
     title: "SimplyEdit documentation"
     url: "https://simplyedit.github.io/docs/"
+summaryLinks:
+  - SimplyEdit
+  - SimplyEdit documentation
 ---
