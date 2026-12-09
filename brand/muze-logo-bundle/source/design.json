@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "date": "2026-11-15",
+  "coordinate_system": "master units; main font size 504; SVG y increases downward; wordmark baseline 0",
+  "main_font": {
+    "file": "fonts/BodoniModa.ttf",
+    "axes": {
+      "wght": 450,
+      "opsz": 24
+    }
+  },
+  "motto_font": {
+    "file": "fonts/Gelasio.ttf",
+    "axes": {
+      "wght": 400
+    }
+  },
+  "wordmark": [
+    {
+      "character": "m",
+      "x": 0,
+      "font_size": 504,
+      "baseline": 0
+    },
+    {
+      "character": "u",
+      "x": 380.771875,
+      "font_size": 504,
+      "baseline": 0
+    },
+    {
+      "character": "z",
+      "x": 653.6812500000001,
+      "font_size": 504,
+      "baseline": 0
+    },
+    {
+      "character": "e",
+      "x": 864.35625,
+      "font_size": 504,
+      "baseline": 0
+    },
+    {
+      "character": "n",
+      "x": 1173.4,
+      "font_size": 315,
+      "baseline": 0
+    },
+    {
+      "character": "l",
+      "x": 1320.004221635884,
+      "font_size": 315,
+      "baseline": 0
+    }
+  ],
+  "dot": {
+    "cx": 1146.76,
+    "cy": -32.76,
+    "radius": 32.76
+  },
+  "motto": {
+    "text": "a solid company",
+    "font_size": 192,
+    "gap_below_wordmark": 30.24,
+    "alignment": "visible ink edges; proportional glyphs; uniform tracking including spaces"
+  },
+  "padding": 16,
+  "png_widths": {
+    "small": 256,
+    "medium": 1024
+  },
+  "colours": {
+    "black": {
+      "ink": "#171a20",
+      "dot": "#b51226",
+      "motto": "#657080"
+    },
+    "white": {
+      "ink": "#ffffff",
+      "dot": "#ff4252",
+      "motto": "#aaa9a6"
+    }
+  },
+  "spacing_intent_em": {
+    "m_u": -0.1,
+    "u_z": -0.05,
+    "z_e": -0.05,
+    "n_l": -0.125,
+    "dot_left_gap": 0.0125,
+    "nl_optical_adjustment": -0.025
+  },
+  "reference_nl_size_before_rounding": 315.1662269129288,
+  "font_sha256": {
+    "BodoniModa.ttf": "550f5e34ee0a828d7941b1fe9bc58b34e5260d3f33a61532e6d0a0114e79a5cf",
+    "Gelasio.ttf": "4daecea457258c9ebeb8bc99ed3fd24353618bfad3ea4b93fa0b5d0468fc04e4"
+  }
+}
