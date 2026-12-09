@@ -1,4 +1,5 @@
-:root {
+:root,
+:root[data-theme='light'] {
   color-scheme: light;
   --button-ink: white;
   --paper: #f7f4ee;
@@ -7,7 +8,8 @@
   --muted: #657080;
   --line: #cfd2d4;
   --soft: #ece9e2;
-  --accent: #b51226;
+  --accent: #940f20;
+  --accent-dark: #ff9099;
 }
 
 @media not all and (prefers-color-scheme: light) {
@@ -20,7 +22,7 @@
     --muted: #aaa9a6;
     --line: #3a3a38;
     --soft: #222220;
-    --accent: #ff4252;
+    --accent: var(--accent-dark);
   }
 }
 
@@ -33,5 +35,5 @@
   --muted: #aaa9a6;
   --line: #3a3a38;
   --soft: #222220;
-  --accent: #ff4252;
+  --accent: var(--accent-dark);
 }
