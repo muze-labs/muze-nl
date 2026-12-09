@@ -20,6 +20,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .muze-hero-text .muze-hero-copy h1 { font-size: clamp(3rem, 6vw, 6rem); }
 .muze-section-heading:not(:has(> p)) { grid-template-rows: auto; min-block-size: var(--ds-line-height); }
 .muze-section-heading h2 { line-height: 1.1; }
+.muze-lower-grid .muze-section-heading h2 { line-height: var(--ds-line-height); }
 .muze-team-meet { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--ds-space-x2); }
 .muze-team-cards {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
