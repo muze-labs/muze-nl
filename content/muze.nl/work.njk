@@ -1,0 +1,10 @@
+---
+title: Work
+layout: base.njk
+---
+{% from "components.njk" import pageIntro %}
+<div class="muze-content-page">
+{{ pageIntro(title, "Projects, software and collaborations.") }}
+{% set entries = collections.project | ordered %}
+{% set archive = true %}{% include "entries.njk" %}
+</div>

@@ -1,0 +1,8 @@
+{% from "components.njk" import personCard %}
+<div class="{% if directory %}muze-page-grid muze-three{% else %}muze-team-cards{% endif %}">
+  {% for person in collections.person | ordered %}
+    {% if directory %}<div class="muze-page-card">{% endif %}
+    {{ personCard(person.data.title, person.data.role, "/muze.nl/assets/images/" + person.fileSlug + ".webp", person.url, 2 if directory else 3) }}
+    {% if directory %}</div>{% endif %}
+  {% endfor %}
+</div>

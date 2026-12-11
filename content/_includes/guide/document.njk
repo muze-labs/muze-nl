@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" class="ds-darkmode-auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ title }} · Muze</title>
+  <link rel="stylesheet" href="assets/the-ds.css">
+  <link rel="stylesheet" href="assets/muze.css">
+  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/wordmark.css">
+  <link rel="stylesheet" href="assets/contents.css">
+  <link rel="stylesheet" href="assets/guide.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body id="top">
+  <a class="muze-guide-skip" href="#guide-content">Skip to content</a>
+  {% include "guide/parts/masthead.njk" %}
+  {{ content | safe }}
+  <footer class="muze-shell muze-guide-footer">
+    <a href="index.html">Muze style guide</a>
+    <a href="https://github.com/muze-labs/muze-nl/tree/b48b2bcded04dffa9865955ad248a78e2781c1d0/www">Prototype source <span class="muze-link-arrow" aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

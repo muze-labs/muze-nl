@@ -1,0 +1,38 @@
+---
+layout: base.njk
+---
+{% from "components.njk" import sectionHeading, projectHero, contextLinks %}
+{% for project in collections.project %}{% if project.fileSlug == feature %}
+{{ projectHero(project.data.title, project.data.headline or project.data.title, project.data.introduction or project.data.summary, project.data.image, project.data.featureReferences, project.url) }}
+{% endif %}{% endfor %}
+<div class="muze-section muze-team-meet">
+  <section>
+    {{ sectionHeading("People", "/muze.nl/people.html", "All people") }}
+    {% include "people-list.njk" %}
+  </section>
+  <section class="muze-people-copy">
+    {{ sectionHeading("Where can you meet us?") }}
+    {{ content | safe }}
+    <aside class="muze-page-card muze-evidence-box">
+      <p class="muze-eyebrow">Muze sponsors</p>
+      <h3><a href="{{ eventLink }}">{{ event }} <span class="muze-link-arrow" aria-hidden="true">↗</span></a></h3>
+      <p>{{ eventDate }} · {{ eventPlace }}</p>
+      {{ contextLinks([{kind: "event", title: event, url: eventLink}], true) }}
+    </aside>
+  </section>
+</div>
+<div class="muze-section muze-lower-grid">
+  <section class="muze-compact-section">
+    {{ sectionHeading("Work", "/muze.nl/work.html", "All work") }}
+    {% set entries = collections.project | ordered %}{% set limit = 7 %}{% set excludeSlug = feature %}{% include "entries.njk" %}
+  </section>
+  <section class="muze-compact-section">
+    {{ sectionHeading("Writing", "/lab/writing.html", "All writing") }}
+    {% set entries = collections.essay | ordered %}{% set limit = 2 %}{% set excludeSlug = "" %}{% include "entries.njk" %}
+  </section>
+  <section class="muze-compact-section">
+    {{ sectionHeading("Elsewhere", "/lab/elsewhere.html", "All links") }}
+    {% set entries = collections.elsewhereEntry | ordered %}{% set limit = 3 %}{% include "entries.njk" %}
+  </section>
+</div>
+{% include "weekly-section.njk" %}

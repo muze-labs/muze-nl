@@ -1,0 +1,28 @@
+---
+title: Elsewhere
+layout: base.njk
+---
+{% from "components.njk" import pageIntro, contextLinks %}
+<div class="muze-content-page">
+{{ pageIntro(title, "Things other people are building, writing and thinking about that caught our attention.") }}
+{% set items = collections.elsewhereEntry | ordered %}
+<nav class="muze-elsewhere-controls" aria-label="Filter links">
+  <div><strong>Topic</strong><a href="elsewhere.html">All</a>
+    {% for topic in items | values("topics") %}<a href="?topic={{ topic }}">{{ topic | replace("-", " ") }}</a>{% endfor %}
+  </div>
+  <div><strong>Date</strong>{% for month in items | values("month") %}<a href="?date={{ month }}">{{ month }}</a>{% endfor %}</div>
+  <div><strong>Kind</strong>{% for kind in items | values("kind") %}<a href="?kind={{ kind }}">{{ kind }}</a>{% endfor %}</div>
+  <button class="muze-elsewhere-clear" type="button" hidden>Clear filter</button>
+</nav>
+<p class="muze-elsewhere-status" aria-live="polite"></p>
+<div class="muze-elsewhere-grid">
+  {% for item in items %}
+  <article class="muze-elsewhere-item" data-topics="{{ item.data.topics | join(' ') }}" data-kind="{{ item.data.kind }}" data-date="{{ item.data.month }}">
+    <p class="muze-elsewhere-meta">{{ item.data.author }} · {{ item.data.kind }} · {{ item.data.month }}</p>
+    <h2><a href="{{ item.url }}">{{ item.data.title }}</a></h2>
+    {{ item.templateContent | safe }}
+    {{ contextLinks(item.data | summaryLinks, true) }}
+  </article>
+  {% endfor %}
+</div>
+</div>

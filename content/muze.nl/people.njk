@@ -1,0 +1,9 @@
+---
+title: People
+layout: base.njk
+---
+{% from "components.njk" import pageIntro %}
+<div class="muze-content-page">
+{{ pageIntro(title, "") }}
+{% set directory = true %}{% include "people-list.njk" %}
+</div>

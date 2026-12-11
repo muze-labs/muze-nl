@@ -1,0 +1,29 @@
+---
+layout: base.njk
+---
+{% from "components.njk" import projectHero, contextLinks %}
+<article class="muze-project-feature">
+  {{ projectHero(title, headline, introduction, image, featureReferences) }}
+  <section id="contribution" class="muze-prose">
+    <h2>Muze’s contribution</h2>
+    {{ content | safe }}
+  </section>
+  {% if technology %}
+    <section class="muze-section"><h2>Technology used</h2>{{ contextLinks(technology) }}</section>
+  {% endif %}
+  <section class="muze-section" aria-labelledby="partners">
+    <h2 id="partners">Project partners</h2>
+    {{ contextLinks(partners) }}
+  </section>
+  <aside class="muze-page-card muze-evidence-box" aria-labelledby="provenance">
+    <h2 id="provenance">Sources</h2>
+    <dl>{% for item in evidence %}
+      <dt>{{ item.label | escape }}</dt>
+      <dd><a href="{{ item.url | escape }}">{{ item.title | escape }}</a>. {{ item.note | escape }}</dd>
+    {% endfor %}</dl>
+  </aside>
+  <section class="muze-section" aria-labelledby="reading">
+    <h2 id="reading">Further reading</h2>
+    {{ contextLinks(references) }}
+  </section>
+</article>

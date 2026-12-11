@@ -1,0 +1,41 @@
+---
+layout: base.njk
+---
+{% from "components.njk" import pageIntro, contextLinks %}
+<article class="muze-content-page">
+  {% if tags and "person" in tags %}
+    {{ pageIntro(title, summary, "People", "/muze.nl/people.html") }}
+    <div class="muze-profile-layout">
+      <figure>
+        <img class="muze-person-portrait" src="/muze.nl/assets/images/{{ page.fileSlug }}.webp" alt="">
+        <figcaption class="muze-profile-meta">{{ role }}</figcaption>
+      </figure>
+      <div class="muze-prose">{{ content | safe }}</div>
+    </div>
+  {% else %}
+    {% if tags and "project" in tags %}{{ pageIntro(title, summary, "Work", "/muze.nl/work.html") }}
+    {% elif tags and "essay" in tags %}{{ pageIntro(title, summary, "Writing", "/lab/writing.html") }}
+    {% elif tags and "elsewhereEntry" in tags %}{{ pageIntro(title, summary, "Elsewhere", "/lab/elsewhere.html") }}
+    {% elif tags and "note" in tags %}{{ pageIntro(title, summary, "Now", "/lab/now.html") }}
+    {% else %}{{ pageIntro(title, summary) }}{% endif %}
+    {% if external and author %}<p class="muze-byline">{{ author | escape }}</p>{% endif %}
+    {% if site == "lab" %}{% set article = content | articleContents %}{% endif %}
+    {% if article and article.links.length %}
+      <div class="muze-contents-layout">
+        <nav class="muze-contents" aria-label="On this page">
+          <h2>On this page</h2>
+          <ul>{% for link in article.links %}<li><a href="#{{ link.id | escape }}">{{ link.title | escape }}</a></li>{% endfor %}</ul>
+        </nav>
+        <div class="muze-prose">{{ article.html | safe }}</div>
+      </div>
+    {% else %}
+      <div class="muze-prose">{{ content | safe }}</div>
+    {% endif %}
+  {% endif %}
+  {% if technology %}
+    <section class="muze-section"><h2>Technology used</h2>{{ contextLinks(technology) }}</section>
+  {% endif %}
+  {% if contextReferences.length %}
+    <section class="muze-section"><h2>Further reading</h2>{{ contextLinks(contextReferences) }}</section>
+  {% endif %}
+</article>

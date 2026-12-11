@@ -1,0 +1,31 @@
+---
+layout: base.njk
+---
+{% from "components.njk" import sectionHeading, contextLinks %}
+<section class="muze-hero muze-hero-text" aria-labelledby="lab-headline">
+  <div class="muze-hero-copy">
+    <p class="muze-eyebrow">Muze Lab</p>
+    <h1 id="lab-headline">{{ headline }}</h1>
+  </div>
+  <div class="muze-hero-note">
+    <p class="muze-hero-note-title">{{ summary }}</p>
+    <div class="muze-short-rule" aria-hidden="true"></div>
+    {{ content | safe }}
+    {{ contextLinks(references, true) }}
+  </div>
+</section>
+<div class="muze-section muze-lower-grid">
+  <section class="muze-compact-section">
+    {{ sectionHeading("From the lab") }}
+    {% set entries = collections.labResource | ordered %}{% include "entries.njk" %}
+  </section>
+  <section class="muze-compact-section">
+    {{ sectionHeading("Elsewhere", "/lab/elsewhere.html", "All links") }}
+    {% set limit = 3 %}{% set entries = collections.elsewhereEntry | ordered %}{% include "entries.njk" %}
+  </section>
+  <section class="muze-compact-section">
+    {{ sectionHeading("Writing", "/lab/writing.html", "All writing") }}
+    {% set limit = 2 %}{% set entries = collections.essay | ordered %}{% include "entries.njk" %}
+  </section>
+</div>
+{% include "weekly-section.njk" %}
